@@ -1,11 +1,11 @@
 import Link from "next/link"
-import { ArrowRight, TrendingUp } from "lucide-react"
+import { ArrowRight, Lightbulb } from "lucide-react"
 
 const METRICS = [
-  { label: "Tone", value: 92 },
   { label: "Clarity", value: 88 },
-  { label: "Structure", value: 81 },
-  { label: "Substance", value: 86 },
+  { label: "Depth", value: 74 },
+  { label: "Pacing", value: 82 },
+  { label: "Charisma", value: 79 },
 ]
 
 export function ReportPreviewSection() {
@@ -15,22 +15,22 @@ export function ReportPreviewSection() {
         {/* Copy */}
         <div className="max-w-xl">
           <span className="inline-block text-[12px] uppercase tracking-[0.18em] text-muted-foreground mb-4">
-            Your report
+            Laporan sesi
           </span>
           <h2 className="text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.05] font-semibold tracking-tight text-balance">
-            Every session, a clear next step.
+            Tahu persis bagian mana yang belum kamu pahami.
           </h2>
           <p className="mt-5 text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground text-pretty">
-          Cogniflip doesn&apos;t just hand you a number. You get a breakdown of
-            what worked, what didn&apos;t, and what to focus on next time —
-            written in language that actually helps.
+          Setelah sesi berakhir, Agen Dosen Penilai membaca transkripmu dan menilai
+            empat dimensi. Kamu mendapat sorotan kekuatan, celah pemahaman, dan satu
+            Coach Moment yang bisa langsung kamu praktikkan.
           </p>
 
           <Link
             href="/result?topic=Sample%20conversation"
             className="mt-7 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-foreground text-background font-medium tracking-tight shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)] active:scale-[0.99] transition"
           >
-            See a full sample report
+            Lihat contoh laporan lengkap
             <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -50,21 +50,21 @@ export function ReportPreviewSection() {
             <div className="flex items-start justify-between mb-6">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground mb-2">
-                  Session report
+                  Contoh laporan
                 </p>
                 <h3 className="text-[18px] font-semibold tracking-tight">
-                  Mock product interview
+                  Fotosintesis pada tumbuhan
                 </h3>
                 <p className="text-[12.5px] text-muted-foreground mt-1">
-                  18 minutes · Interviewer persona
+                  12 menit · The Socratic
                 </p>
               </div>
               <div className="text-right">
                 <div className="text-[40px] font-semibold tracking-tight leading-none">
-                  87
+                  81
                 </div>
                 <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground mt-1">
-                  Overall
+                  Skor total
                 </p>
               </div>
             </div>
@@ -98,14 +98,16 @@ export function ReportPreviewSection() {
 
             <div className="mt-6 pt-6 border-t border-foreground/5 flex items-center gap-3">
               <div
-                className="grid place-items-center size-9 rounded-xl"
+                className="grid place-items-center size-9 rounded-xl shrink-0"
                 style={{ background: "oklch(0.78 0.16 350 / 0.18)" }}
               >
-                <TrendingUp className="size-4 text-foreground/80" strokeWidth={2} />
+                <Lightbulb className="size-4 text-foreground/80" strokeWidth={2} />
               </div>
               <p className="text-[13px] text-foreground/80 leading-snug">
-                <span className="font-medium">+9 points</span>
-                <span className="text-muted-foreground"> from your last session</span>
+                <span className="font-medium">Coach Moment: </span>
+                <span className="text-muted-foreground">
+                  jelaskan dulu peran klorofil sebelum masuk ke reaksi terang.
+                </span>
               </p>
             </div>
           </div>

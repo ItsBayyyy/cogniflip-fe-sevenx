@@ -1,48 +1,46 @@
 import {
-  Briefcase,
-  GraduationCap,
-  Languages,
-  Mic2,
-  PenLine,
-  Sparkles,
+  BookOpenCheck,
+  ClipboardList,
+  Presentation,
+  Brain,
+  Library,
+  School,
 } from "lucide-react"
 
 /**
- * Replaced fabricated testimonial quotes with honest, concrete use-cases.
- * A UX judge will mark fake quotes ("Maya Okafor, Founder, Loomline") down
- * for credibility; framing the same value as "what people use Cogniflip for"
- * communicates the same benefit without inventing customers.
+ * Learning scenarios instead of testimonials: no invented people or quotes,
+ * just concrete situations where explaining a concept out loud helps.
  */
 const USE_CASES = [
   {
-    icon: Briefcase,
-    title: "Pitch rehearsal",
-    body: "Run your investor pitch out loud, get scored on clarity and pacing, then iterate on the weakest 30 seconds.",
+    icon: BookOpenCheck,
+    title: "Persiapan ujian",
+    body: "Ajarkan ulang setiap bab ke murid virtual. Bagian yang membuatmu terbata-bata adalah bagian yang perlu kamu pelajari lagi.",
   },
   {
-    icon: GraduationCap,
-    title: "Studying out loud",
-    body: "Explain the concept back to a Tutor persona — if you can't, you don't know it yet. Cogniflip hears the gaps.",
+    icon: ClipboardList,
+    title: "Memahami konsep sebelum kuis",
+    body: "Uji dulu apakah kamu bisa menjelaskan definisinya dengan kata-katamu sendiri, bukan sekadar mengenali jawabannya.",
   },
   {
-    icon: Languages,
-    title: "Conversational language",
-    body: "Practise a new language with a patient native speaker who corrects gently and never gets tired.",
+    icon: Presentation,
+    title: "Latihan presentasi tugas kelompok",
+    body: "Bawakan bagianmu di depan The Strict atau The NAIN, dan hadapi pertanyaan sulit sebelum dosen yang menanyakannya.",
   },
   {
-    icon: Mic2,
-    title: "Interview prep",
-    body: "Behavioural questions on demand, with a charisma score that flags the answers that hedge or ramble.",
+    icon: Brain,
+    title: "Belajar mandiri tanpa menyontek AI",
+    body: "AI tetap ada, tapi perannya dibalik: ia bertanya, kamu yang berpikir. Pemahamannya jadi milikmu sendiri.",
   },
   {
-    icon: PenLine,
-    title: "Talking through writing",
-    body: "Voice-draft an essay, a memo, or an email. Cogniflip plays editor and pushes back on weak claims.",
+    icon: Library,
+    title: "Menguji pemahaman materi kuliah",
+    body: "Setelah membaca slide atau jurnal, jelaskan intinya ke The Socratic dan lihat seberapa dalam pemahamanmu di laporan.",
   },
   {
-    icon: Sparkles,
-    title: "Just thinking out loud",
-    body: "Some sessions don't need a topic. Cogniflip listens, reflects, and helps the idea find its own shape.",
+    icon: School,
+    title: "Latihan reflektif dari guru/dosen",
+    body: "Guru dan dosen bisa memberi tugas menjelaskan satu konsep, lalu siswa melampirkan laporan PDF sebagai bahan refleksi.",
   },
 ]
 
@@ -54,14 +52,14 @@ export function TestimonialsSection() {
     >
       <div className="max-w-2xl mb-12 sm:mb-16">
         <span className="inline-block text-[12px] uppercase tracking-[0.18em] text-muted-foreground mb-4">
-          Use cases
+          Skenario belajar
         </span>
         <h2 className="text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.05] font-semibold tracking-tight text-balance">
-          What people practise out loud.
+          Kapan Cogniflip paling berguna.
         </h2>
         <p className="mt-4 text-[15.5px] sm:text-[17px] leading-relaxed text-muted-foreground text-pretty">
-        Cogniflip isn&apos;t prescriptive — it adapts to whatever you bring to the
-          mic. Here are the patterns we see most often.
+        Untuk pelajar SMA/sederajat dan mahasiswa: setiap kali kamu perlu memastikan
+          bahwa kamu benar-benar paham, bukan sekadar merasa paham.
         </p>
       </div>
 

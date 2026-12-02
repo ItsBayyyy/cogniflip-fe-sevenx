@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic"
 import { useRouter } from "next/navigation"
 import { useEffect, useState, useTransition } from "react"
-import { ArrowRight, Loader2, Sparkles } from "lucide-react"
+import { ArrowRight, GraduationCap, Loader2 } from "lucide-react"
 import { PhoneShell } from "@/components/phone-shell"
 import { AppHeader } from "@/components/app-header"
 import { VoiceOrb } from "@/components/voice-orb"
@@ -102,18 +102,19 @@ export default function Home() {
           {/* Hero copy */}
           <div className="order-2 lg:order-1 space-y-7 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/70 backdrop-blur-md border border-white/60 text-[12px] tracking-tight text-foreground/70">
-              <Sparkles className="size-3.5" />
-              AI voice assistant
+              <GraduationCap className="size-3.5" />
+              Mendukung SDG 4 · Pendidikan Berkualitas
             </div>
 
             <h1 className="text-[40px] sm:text-[56px] lg:text-[64px] xl:text-[72px] leading-[1.02] font-semibold tracking-tight text-balance">
-              Your voice, in <br className="hidden sm:block" />
-              perfect conversation.
+              Belajar dengan <br className="hidden sm:block" />
+              mengajar.
             </h1>
 
             <p className="text-[16px] sm:text-[17px] lg:text-[18px] leading-relaxed text-muted-foreground text-pretty max-w-md mx-auto lg:mx-0">
-              A premium AI voice assistant that listens, thinks, and replies in real time —
-              then scores every session so your next take is sharper than the last.
+              Cogniflip membalik peran AI: bukan lagi pemberi jawaban, tapi murid virtual
+              yang menguji pemahamanmu. Jelaskan konsepnya, hadapi pertanyaannya, lalu
+              lihat seberapa dalam kamu benar-benar paham.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
@@ -127,11 +128,11 @@ export default function Home() {
                 {isStarting ? (
                   <>
                     <Loader2 className="size-4 animate-spin" aria-hidden />
-                    Loading…
+                    Memuat…
                   </>
                 ) : (
                   <>
-                    {user ? "Start a session" : "Sign in to start"}
+                    {user ? "Mulai sesi" : "Masuk untuk mulai"}
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </>
                 )}
@@ -146,10 +147,10 @@ export default function Home() {
                 {isSampling ? (
                   <>
                     <Loader2 className="size-4 animate-spin" aria-hidden />
-                    Loading…
+                    Memuat…
                   </>
                 ) : (
-                  "See a sample report"
+                  "Lihat contoh laporan"
                 )}
               </button>
             </div>
@@ -159,9 +160,9 @@ export default function Home() {
                 at small widths and the row reads as a compact spec strip. */}
             <dl className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-4">
               {[
-                { k: "<200ms", v: "Latency" },
-                { k: "5", v: "Personas" },
-                { k: "100%", v: "Private" },
+                { k: "5", v: "Persona murid" },
+                { k: "4", v: "Dimensi penilaian" },
+                { k: "Feynman", v: "Teknik belajar" },
               ].map((s) => (
                 <div
                   key={s.v}

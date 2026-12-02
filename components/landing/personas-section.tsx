@@ -3,39 +3,33 @@ import { ArrowUpRight } from "lucide-react"
 
 const PERSONAS = [
   {
-    name: "The Interviewer",
-    tag: "Job prep",
-    desc: "Behavioural and technical drills, live follow-ups, STAR-format feedback.",
+    name: "The Friend",
+    tag: "Hangat & suportif",
+    desc: "Teman belajar yang sabar. Cocok untuk pemanasan saat kamu baru mulai merangkai penjelasan.",
     grad: "linear-gradient(135deg, oklch(0.86 0.12 25 / 0.5), oklch(0.82 0.15 55 / 0.4))",
   },
   {
-    name: "The Coach",
-    tag: "Performance",
-    desc: "Sharpens your pitch, your tone, and the way you handle hard questions.",
+    name: "The Strict",
+    tag: "Kritis",
+    desc: "Menuntut penjelasan yang konkret. Jawaban yang mengambang akan langsung ditanya balik.",
     grad: "linear-gradient(135deg, oklch(0.84 0.12 350 / 0.5), oklch(0.78 0.16 320 / 0.4))",
   },
   {
-    name: "The Therapist",
-    tag: "Reflection",
-    desc: "A calm, attentive listener trained to help you think out loud, safely.",
+    name: "The Socratic",
+    tag: "Penggali",
+    desc: "Menggali pemahamanmu lewat rangkaian pertanyaan sampai kamu menemukan sendiri celahnya.",
     grad: "linear-gradient(135deg, oklch(0.82 0.1 280 / 0.5), oklch(0.78 0.14 310 / 0.4))",
   },
   {
-    name: "The Tutor",
-    tag: "Learning",
-    desc: "Explains, quizzes, and adapts to where your understanding actually is.",
-    grad: "linear-gradient(135deg, oklch(0.86 0.1 180 / 0.45), oklch(0.82 0.14 200 / 0.4))",
-  },
-  {
     name: "The Comedian",
-    tag: "Levity",
-    desc: "Cracks jokes, laughs at their own punchlines, keeps the room loose.",
+    tag: "Ringan & humoris",
+    desc: "Suasana santai dan penuh candaan, tapi tetap fokus pada materi yang sedang kamu ajarkan.",
     grad: "linear-gradient(135deg, oklch(0.86 0.13 75 / 0.5), oklch(0.82 0.15 35 / 0.4))",
   },
   {
     name: "The NAIN",
-    tag: "Hard refusal",
-    desc: "Pushes back theatrically. Will absolutely scream NAINNNNN at a bad take.",
+    tag: "Penolak dramatis",
+    desc: "Menolak penjelasan lemah dengan dramatis, lalu memberi pertanyaan relevan supaya kamu memperbaikinya.",
     grad: "linear-gradient(135deg, oklch(0.84 0.14 15 / 0.55), oklch(0.78 0.16 350 / 0.45))",
   },
 ]
@@ -49,17 +43,17 @@ export function PersonasSection() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 sm:mb-16">
         <div className="max-w-2xl">
           <span className="inline-block text-[12px] uppercase tracking-[0.18em] text-muted-foreground mb-4">
-            Personas
+            Persona murid
           </span>
           <h2 className="text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.05] font-semibold tracking-tight text-balance">
-            A voice for every conversation.
+            Pilih murid yang akan menguji kamu.
           </h2>
         </div>
         <Link
           href="/setup"
           className="inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground/80 hover:text-foreground transition self-start sm:self-end"
         >
-          Browse all personas
+          Lihat semua persona
           <ArrowUpRight className="size-4" />
         </Link>
       </div>

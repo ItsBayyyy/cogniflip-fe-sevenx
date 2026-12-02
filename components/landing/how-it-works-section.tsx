@@ -1,23 +1,29 @@
-import { UserCog, Mic, ScrollText } from "lucide-react"
+import { UserCog, Mic, MessageCircleQuestion, ScrollText } from "lucide-react"
 
 const STEPS = [
   {
     n: "01",
     icon: UserCog,
-    title: "Pick a persona",
-    desc: "Choose the voice you need — interviewer, coach, debate partner, language tutor.",
+    title: "Pilih topik & persona",
+    desc: "Tentukan konsep yang ingin kamu kuasai, lalu pilih murid virtual: The Friend, The Strict, The Socratic, The Comedian, atau The NAIN.",
   },
   {
     n: "02",
     icon: Mic,
-    title: "Have the conversation",
-    desc: "Press to talk. Cogniflip listens, thinks, and responds in real time, just like a person would.",
+    title: "Jelaskan dengan caramu",
+    desc: "Tekan Hold to Talk dan ajarkan konsepnya dengan suara, atau ketik penjelasanmu. Kamu gurunya di sesi ini.",
   },
   {
     n: "03",
+    icon: MessageCircleQuestion,
+    title: "Murid bertanya & menyanggah",
+    desc: "Murid virtual mengajukan pertanyaan lanjutan dan Sokratik, serta menolak penjelasan yang lemah sampai kamu bisa memperbaikinya.",
+  },
+  {
+    n: "04",
     icon: ScrollText,
-    title: "Read your report",
-    desc: "Detailed scoring on tone, clarity, structure and substance — with what to try next time.",
+    title: "Akhiri sesi, baca laporannya",
+    desc: "Agen Dosen Penilai menilai Clarity, Depth, Pacing, dan Charisma, lalu memberi satu Coach Moment untuk sesi berikutnya.",
   },
 ]
 
@@ -29,18 +35,18 @@ export function HowItWorksSection() {
     >
       <div className="max-w-2xl mb-14 sm:mb-20">
         <span className="inline-block text-[12px] uppercase tracking-[0.18em] text-muted-foreground mb-4">
-          How it works
+          Cara kerja
         </span>
         <h2 className="text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.05] font-semibold tracking-tight text-balance">
-          Three steps. One sharper you.
+          Empat langkah untuk benar-benar paham.
         </h2>
       </div>
 
-      <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4">
-        {/* Connecting line on desktop */}
+      <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-4">
+        {/* Connecting line on wide desktop, where all four steps sit in one row */}
         <div
           aria-hidden
-          className="hidden md:block absolute left-[16%] right-[16%] top-[44px] h-px"
+          className="hidden lg:block absolute left-[12%] right-[12%] top-[44px] h-px"
           style={{
             background:
               "linear-gradient(90deg, transparent, oklch(0.7 0.18 310 / 0.35), oklch(0.78 0.16 350 / 0.35), transparent)",

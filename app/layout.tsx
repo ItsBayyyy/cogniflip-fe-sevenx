@@ -12,10 +12,9 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: "Cogniflip — AI voice assistant",
+  title: "Cogniflip — Belajar dengan Mengajar",
   description:
-    "A premium AI voice assistant that listens, thinks, and replies — in real time.",
-  generator: "v0.app",
+    "Platform Reverse-Tutor berbasis AI: jelaskan materi ke murid virtual, temukan celah pemahamanmu. Mendukung SDG 4 Pendidikan Berkualitas.",
   // The orb mark doubles as favicon, Apple touch icon, and OG image so the
   // brand reads consistently in browser tabs, home-screen shortcuts, and
   // shared links.
@@ -25,17 +24,17 @@ export const metadata: Metadata = {
     apple: "/cogniflip-logo.jpg",
   },
   openGraph: {
-    title: "Cogniflip — AI voice assistant",
+    title: "Cogniflip — Belajar dengan Mengajar",
     description:
-      "A premium AI voice assistant that listens, thinks, and replies — in real time.",
+      "Platform Reverse-Tutor berbasis AI: jelaskan materi ke murid virtual, temukan celah pemahamanmu. Mendukung SDG 4 Pendidikan Berkualitas.",
     images: [{ url: "/cogniflip-logo.jpg", width: 1024, height: 1024, alt: "Cogniflip" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cogniflip — AI voice assistant",
+    title: "Cogniflip — Belajar dengan Mengajar",
     description:
-      "A premium AI voice assistant that listens, thinks, and replies — in real time.",
+      "Platform Reverse-Tutor berbasis AI: jelaskan materi ke murid virtual, temukan celah pemahamanmu. Mendukung SDG 4 Pendidikan Berkualitas.",
     images: ["/cogniflip-logo.jpg"],
   },
 }
@@ -54,7 +53,7 @@ export default async function RootLayout({
   await connection()
 
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-background`}>
+    <html lang="id" className={`${geist.variable} ${geistMono.variable} bg-background`}>
       <body className="font-sans antialiased">
         <Suspense fallback={null}>
           <NavProgress />

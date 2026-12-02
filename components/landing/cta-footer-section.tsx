@@ -17,25 +17,25 @@ export function CtaFooterSection() {
         />
         <div className="relative">
           <h2 className="text-[34px] sm:text-[52px] lg:text-[64px] leading-[1.02] font-semibold tracking-tight text-balance max-w-3xl mx-auto">
-            Your next great conversation is one tap away.
+            Sudah paham? Buktikan dengan mengajarkannya.
           </h2>
           <p className="mt-5 text-[15.5px] sm:text-[18px] text-muted-foreground max-w-xl mx-auto leading-relaxed text-pretty">
-            Free to try. No credit card. Your first session is the easiest one
-            you&apos;ll ever have.
+            Pilih satu konsep yang sedang kamu pelajari, jelaskan ke murid virtual,
+            dan temukan celah pemahamanmu sebelum ujian yang menemukannya.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/setup"
               className="group inline-flex items-center justify-center gap-2 h-13 sm:h-14 px-7 rounded-full bg-foreground text-background font-medium tracking-tight shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)] active:scale-[0.99] transition w-full sm:w-auto py-3.5"
             >
-              Start a session
+              Mulai sesi
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="#features"
               className="inline-flex items-center justify-center h-13 sm:h-14 px-6 rounded-full bg-card/80 backdrop-blur-md border border-white/60 text-foreground/80 font-medium tracking-tight hover:bg-card transition w-full sm:w-auto py-3.5"
             >
-              Explore capabilities
+              Lihat fitur
             </Link>
           </div>
         </div>
@@ -53,16 +53,16 @@ export function CtaFooterSection() {
 
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-muted-foreground">
           <Link href="#features" className="hover:text-foreground transition">
-            Features
+            Fitur
           </Link>
           <Link href="#how-it-works" className="hover:text-foreground transition">
-            How it works
+            Cara kerja
           </Link>
           <Link href="#personas" className="hover:text-foreground transition">
-            Personas
+            Persona
           </Link>
           <Link href="/setup" className="hover:text-foreground transition">
-            Get started
+            Mulai
           </Link>
         </nav>
       </footer>
