@@ -3,7 +3,7 @@
  * `loading.tsx`. Pure CSS / no client JS so it shows up the moment a
  * route transition begins — no heavy SVG orb, no auth checks, no font swap.
  */
-export function PageLoader({ label = "Loading" }: { label?: string }) {
+export function PageLoader({ label = "Memuat" }: { label?: string }) {
     return (
       <div className="min-h-[100dvh] grid place-items-center px-6">
         <div className="flex flex-col items-center gap-4 text-center">

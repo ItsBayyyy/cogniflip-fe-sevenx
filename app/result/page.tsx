@@ -24,16 +24,16 @@ interface Metric {
 }
 
 const HINTS: Record<string, string> = {
-  Clarity: "Easy to follow, no rambling.",
-  Depth: "Substance behind the claims.",
-  Pacing: "Natural rhythm and pauses.",
-  Charisma: "Warmth and presence.",
+  Clarity: "Seberapa jelas dan runtut penjelasanmu.",
+  Depth: "Seberapa dalam pemahaman konsepmu: alasan, contoh, dan hubungan sebab-akibat.",
+  Pacing: "Alur dan tempo penjelasan, tidak terburu-buru atau bertele-tele.",
+  Charisma: "Keyakinanmu dan caramu melibatkan murid virtual.",
 }
 
 function deriveVerdict(score: number) {
-  if (score >= 85) return "Sharp, structured, and compelling. You held the room."
-  if (score >= 70) return "Confident and clear, with room to push depth and pacing."
-  return "A solid attempt — tighten the structure and lead with your strongest point."
+  if (score >= 85) return "Kamu benar-benar menguasai konsepnya: penjelasanmu runtut, dalam, dan mudah dipahami murid virtual."
+  if (score >= 70) return "Pemahamanmu sudah kuat dan jelas. Tambah contoh dan alasan supaya penjelasanmu makin dalam."
+  return "Awal yang bagus! Rapikan urutan penjelasanmu dan mulailah dari inti konsepnya."
 }
 
 /**
@@ -61,20 +61,20 @@ function deriveCoachMoment(b: EvaluateResponse["breakdown"]): {
 
   const lib: Record<keyof typeof b, { low: string; mid: string }> = {
     clarity: {
-      low: "Open your next reply with one sentence that names the question, then answer it. Forces the structure to follow.",
-      mid: "You're clear — push it to crisp by leading every answer with the conclusion, then the reasoning.",
+      low: "Buka penjelasanmu dengan satu kalimat definisi konsep utamanya, lalu uraikan langkah demi langkah. Struktur yang runtut akan mengikuti.",
+      mid: "Penjelasanmu sudah jelas. Supaya makin tajam, mulai tiap jawaban dengan intinya dulu, baru alasannya.",
     },
     depth: {
-      low: "Pick one claim and back it with a concrete example or number. Generic confidence reads thin without specifics.",
-      mid: "Add one second-order consequence to your strongest point — what does it imply for the listener?",
+      low: "Beri satu contoh konkret untuk konsep utamamu. Penjelasan tanpa contoh terasa hafalan, bukan pemahaman.",
+      mid: "Tambahkan satu hubungan sebab-akibat: kenapa konsep ini bekerja begitu, dan apa akibatnya kalau tidak?",
     },
     pacing: {
-      low: "Add a 1-second pause before answering hard questions. It buys clarity and reads as control, not hesitation.",
-      mid: "Vary your tempo: slow down on the key phrase, speed up the connective tissue around it.",
+      low: "Jelaskan satu gagasan dalam satu waktu. Berhenti sejenak dan cek apakah murid virtual sudah paham sebelum lanjut.",
+      mid: "Perlambat di bagian paling penting, lalu percepat di bagian pengantar dan penghubungnya.",
     },
     charisma: {
-      low: "Use the listener's frame of reference once: 'You'd see this when…' Warmth is a tiny bridge, not a performance.",
-      mid: "Smile through one sentence — the audio carries it. A single warm beat lifts the whole reply.",
+      low: "Ajak murid virtual berpikir bersama: \"Coba bayangkan kalau…\" Satu pertanyaan sederhana membuat penjelasan terasa hidup.",
+      mid: "Tunjukkan keyakinanmu: tutup penjelasan dengan rangkuman singkat dan tanyakan apakah ada yang belum jelas.",
     },
   }
 
@@ -84,35 +84,25 @@ function deriveCoachMoment(b: EvaluateResponse["breakdown"]): {
   return { focus: focusLabel, advice }
 }
 
-function mockScoreFromText(text: string): EvaluateResponse {
-  const seed = Array.from(text).reduce((a, c) => a + c.charCodeAt(0), 0)
-  const rng = (n: number, range: number, base: number) =>
-    base + ((seed * (n + 7)) % (range * 100)) / 100
-
-  const clarity = Math.min(98, Math.round(rng(1, 25, 70)))
-  const depth = Math.min(98, Math.round(rng(2, 28, 65)))
-  const pacing = Math.min(98, Math.round(rng(3, 22, 72)))
-  const charisma = Math.min(98, Math.round(rng(4, 30, 60)))
-  const overall_score = Math.round((clarity + depth + pacing + charisma) / 4)
-
-  return {
-    overall_score,
-    breakdown: { clarity, depth, pacing, charisma },
-    highlights: [
-      {
-        type: "positive",
-        title: "Strong opening",
-        description:
-          "You framed the question clearly and set the stakes within the first sentence.",
-      },
-      {
-        type: "negative",
-        title: "Tighten the middle",
-        description:
-          "Two of your supporting points overlapped. Cutting one would sharpen the arc.",
-      },
-    ],
-  }
+// Fixed example shown on the public sample report (no session id). Kept
+// static so the landing page never presents generated numbers as real.
+const SAMPLE_REPORT: EvaluateResponse = {
+  overall_score: 76,
+  breakdown: { clarity: 82, depth: 68, pacing: 79, charisma: 74 },
+  highlights: [
+    {
+      type: "positive",
+      title: "Definisi yang jelas",
+      description:
+        "Kamu membuka dengan definisi konsep yang tepat, lalu langsung memberi contoh dari kehidupan sehari-hari.",
+    },
+    {
+      type: "negative",
+      title: "Perkuat alasan di bagian tengah",
+      description:
+        "Saat murid virtual bertanya \"kenapa?\", jawabanmu masih mengulang definisi. Jelaskan hubungan sebab-akibatnya.",
+    },
+  ],
 }
 
 type LoadError = { message: string; retryable: boolean }
@@ -124,7 +114,7 @@ function ResultInner() {
   // Without a session id this page is the public sample report linked from
   // the landing page; it must never pass off example scores as the user's.
   const isSample = !sessionId
-  const topic = isSample ? "Sample conversation" : params.get("topic") || "Your conversation"
+  const topic = isSample ? "Fotosintesis pada tumbuhan" : params.get("topic") || "Sesi mengajarmu"
 
   const [data, setData] = useState<EvaluateResponse | null>(null)
   const [transcript, setTranscript] = useState<TranscriptResponse | null>(null)
@@ -142,7 +132,7 @@ function ResultInner() {
       setError(null)
       if (!sessionId) {
         if (!active) return
-        setData(mockScoreFromText(topic))
+        setData(SAMPLE_REPORT)
         setLoading(false)
         return
       }
@@ -171,17 +161,17 @@ function ResultInner() {
         setError(
           hasApiErrorCode(loadError, "INSUFFICIENT_MESSAGES")
             ? {
-                message: "This session has no completed exchange yet, so there is nothing to report.",
+                message: "Sesi ini belum punya percakapan yang selesai, jadi belum ada yang bisa dinilai. Mulai sesi baru dan jelaskan topikmu ke murid virtual.",
                 retryable: false,
               }
             : hasApiStatus(loadError, 404)
-              ? { message: "This report could not be found.", retryable: false }
+              ? { message: "Laporan ini tidak ditemukan.", retryable: false }
               : hasApiStatus(loadError, 429)
                 ? {
-                    message: "Too many reports requested in a short time. Wait a minute, then try again.",
+                    message: "Terlalu banyak permintaan laporan dalam waktu singkat. Tunggu sebentar, lalu coba lagi.",
                     retryable: true,
                   }
-                : { message: "Could not load the report. Please try again.", retryable: true },
+                : { message: "Laporan gagal dimuat. Silakan coba lagi.", retryable: true },
         )
       } finally {
         if (active) setLoading(false)
@@ -221,8 +211,8 @@ function ResultInner() {
   return (
     <PhoneShell size="wide">
       <AppHeader
-        title={isSample ? "Sample report" : "Your report"}
-        subtitle={isSample ? "Example scores" : "Session summary"}
+        title={isSample ? "Contoh laporan" : "Laporanmu"}
+        subtitle={isSample ? "Skor ilustrasi" : "Ringkasan sesi"}
         backHref={isSample ? "/" : "/reports"}
       />
 
@@ -232,7 +222,7 @@ function ResultInner() {
       >
         {/* Topic recap */}
         <div className="rounded-3xl bg-card/80 backdrop-blur-md border border-white/60 p-5 sm:p-6 shadow-[0_8px_24px_-16px_oklch(0.5_0.05_330/0.3)] animate-float-up max-w-3xl">
-          <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Topic</p>
+          <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Topik</p>
           <p className="mt-1.5 text-[16px] sm:text-[17px] leading-snug text-foreground text-pretty">
             {topic}
           </p>
@@ -240,8 +230,8 @@ function ResultInner() {
 
         {isSample && (
           <p className="mt-5 rounded-2xl bg-card/85 backdrop-blur-md border border-white/60 p-4 text-[13.5px] text-muted-foreground max-w-3xl">
-            This is an example report with illustrative scores. Start a session to get one for
-            your own conversation.
+            Ini contoh laporan dengan skor ilustrasi. Mulai sesi dan ajari murid virtual untuk
+            mendapatkan laporan penguasaan konsepmu sendiri.
           </p>
         )}
 
@@ -253,7 +243,7 @@ function ResultInner() {
               role="alert"
               className="rounded-2xl bg-card/85 backdrop-blur-md border border-white/60 p-4 text-[13.5px] text-[oklch(0.55_0.18_25)]"
             >
-              {error?.message ?? "Could not load the report. Please try again."}
+              {error?.message ?? "Laporan gagal dimuat. Silakan coba lagi."}
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
               {error?.retryable !== false && (
@@ -262,14 +252,14 @@ function ResultInner() {
                   onClick={() => setAttempt((n) => n + 1)}
                   className="inline-flex items-center justify-center h-12 px-6 rounded-full bg-foreground text-background font-medium tracking-tight"
                 >
-                  Try again
+                  Coba lagi
                 </button>
               )}
               <Link
                 href="/reports"
                 className="inline-flex items-center justify-center h-12 px-6 rounded-full bg-card/80 border border-white/60 text-foreground/80 hover:bg-card transition text-[14px]"
               >
-                Back to reports
+                Kembali ke riwayat laporan
               </Link>
             </div>
           </div>
@@ -293,7 +283,7 @@ function ResultInner() {
                   <ScoreRing value={overall} />
                   <div className="flex-1 min-w-0 text-center sm:text-left">
                     <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-                      Overall
+                      Skor Penguasaan Konsep
                     </p>
                     <CountUp
                       value={overall}
@@ -314,11 +304,11 @@ function ResultInner() {
               {/* Highlights */}
               <div className="space-y-3 animate-float-up [animation-delay:180ms]">
                 <p className="text-[13px] font-medium tracking-tight text-muted-foreground px-1">
-                  Highlights
+                  Sorotan
                 </p>
                 {data.highlights.length === 0 && (
                   <div className="rounded-2xl bg-card/85 backdrop-blur-md border border-white/60 p-4 text-[13px] text-muted-foreground">
-                    No highlights for this session.
+                    Belum ada sorotan untuk sesi ini.
                   </div>
                 )}
                 {data.highlights.map((h, idx) => (
@@ -335,7 +325,7 @@ function ResultInner() {
             {/* Breakdown */}
             <div className="mt-5 space-y-3 animate-float-up [animation-delay:120ms]">
               <p className="text-[13px] font-medium tracking-tight text-muted-foreground px-1">
-                Breakdown
+                Rincian penilaian
               </p>
               <div className="rounded-3xl bg-card/85 backdrop-blur-md border border-white/60 shadow-[0_8px_24px_-16px_oklch(0.5_0.05_330/0.3)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-foreground/5">
                 {metrics.map((m, idx) => (
@@ -414,10 +404,10 @@ function ResultInner() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-                          Coach moment
+                          Coach Moment
                         </p>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-foreground/5 border border-foreground/10 text-[11px] font-medium tracking-tight text-foreground/75">
-                          Focus: {coach.focus}
+                          Fokus: {coach.focus}
                         </span>
                       </div>
                       <p className="mt-2 text-[15px] sm:text-[15.5px] leading-relaxed text-foreground text-pretty">
@@ -447,7 +437,7 @@ function ResultInner() {
                   !isFullscreen && "cursor-pointer"
                 }`}
               >
-                Conversation Transcript
+                Transkrip sesi
                 {!isFullscreen &&
                   (showTranscript ? (
                     <ChevronUp className="size-3.5 opacity-50 group-hover:opacity-100 transition" />
@@ -460,7 +450,8 @@ function ResultInner() {
                 <button
                   onClick={() => setIsFullscreen(!isFullscreen)}
                   className="p-1.5 -mr-1.5 rounded-full hover:bg-foreground/5 text-muted-foreground hover:text-foreground transition"
-                  title={isFullscreen ? "Exit fullscreen" : "Expand to fullscreen"}
+                  title={isFullscreen ? "Keluar dari layar penuh" : "Buka dalam layar penuh"}
+                  aria-label={isFullscreen ? "Keluar dari layar penuh" : "Buka dalam layar penuh"}
                 >
                   {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
                 </button>
@@ -501,7 +492,7 @@ function ResultInner() {
                     >
                       {!isSameAsPrev && (
                         <span className="text-[11.5px] font-medium text-muted-foreground mb-1 px-1">
-                          {isUser ? "You" : "Cogniflip"}
+                          {isUser ? "Kamu (pengajar)" : "Murid virtual"}
                         </span>
                       )}
                       <div
@@ -531,25 +522,26 @@ function ResultInner() {
             href="/setup"
             className="inline-flex items-center justify-center gap-2 h-14 px-7 rounded-full bg-foreground text-background font-medium tracking-tight shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)] active:scale-[0.99] transition w-full sm:w-auto"
           >
-            New session
+            Sesi baru
             <ArrowRight className="size-4" />
           </Link>
           <div className="flex gap-3 justify-center sm:justify-end">
             <Link
               href={`/setup?topic=${encodeURIComponent(topic)}`}
+              aria-label="Ulangi topik"
               className="inline-flex items-center gap-2 h-14 px-5 rounded-full bg-card/80 backdrop-blur-md border border-white/60 shadow-[0_6px_18px_-8px_oklch(0.5_0.05_330/0.3)] text-foreground/80 hover:bg-card transition text-[14px]"
             >
               <RotateCcw className="size-[16px]" />
-              <span className="hidden sm:inline">Retry topic</span>
+              <span className="hidden sm:inline">Ulangi topik</span>
             </Link>
             <button
               type="button"
               onClick={handlePrint}
-              aria-label="Print or save report as PDF"
+              aria-label="Cetak atau simpan laporan sebagai PDF"
               className="inline-flex items-center gap-2 h-14 px-5 rounded-full bg-card/80 backdrop-blur-md border border-white/60 shadow-[0_6px_18px_-8px_oklch(0.5_0.05_330/0.3)] text-foreground/80 hover:bg-card transition text-[14px]"
             >
               <Printer className="size-[16px]" />
-              <span className="hidden sm:inline">Print / PDF</span>
+              <span className="hidden sm:inline">Cetak / PDF</span>
             </button>
           </div>
         </div>

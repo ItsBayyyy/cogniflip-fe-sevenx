@@ -107,5 +107,5 @@ export function OnboardingProvider() {
   // so it's safe to use on the landing page or in dev.
   if (!open) return null
   if (!user && !forced) return null
-  return <OnboardingOverlay userName={user?.name ?? "there"} onClose={handleClose} />
+  return <OnboardingOverlay userName={user?.name ?? "kamu"} onClose={handleClose} />
 }

@@ -86,7 +86,7 @@ export function NavProgress() {
   return (
     <div
       role="progressbar"
-      aria-label="Loading page"
+      aria-label="Memuat halaman"
       aria-busy="true"
       className="fixed inset-x-0 top-0 z-[60] h-[3px] overflow-hidden pointer-events-none"
     >

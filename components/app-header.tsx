@@ -30,9 +30,9 @@ interface AppHeaderProps {
  * Default app nav (route-level). Used on every page except the landing.
  */
 const APP_NAV_ITEMS = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/setup", label: "New session", icon: Mic },
-  { href: "/reports", label: "Reports", icon: FileText },
+  { href: "/", label: "Beranda", icon: Home },
+  { href: "/setup", label: "Sesi baru", icon: Mic },
+  { href: "/reports", label: "Laporan", icon: FileText },
 ]
 
 /**
@@ -41,10 +41,10 @@ const APP_NAV_ITEMS = [
  * Smooth-scroll is enabled globally in globals.css.
  */
 const LANDING_NAV_ITEMS = [
-  { href: "#features", label: "Features" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#personas", label: "Personas" },
-  { href: "#use-cases", label: "Use cases" },
+  { href: "#features", label: "Fitur" },
+  { href: "#how-it-works", label: "Cara kerja" },
+  { href: "#personas", label: "Persona" },
+  { href: "#use-cases", label: "Kegunaan" },
 ]
 
 export function AppHeader({
@@ -135,7 +135,7 @@ export function AppHeader({
     const didSignOut = await signOut()
     if (!didSignOut) {
       setSigningOut(false)
-      setSignOutError("Could not sign out. Please try again.")
+      setSignOutError("Gagal keluar. Silakan coba lagi.")
       return
     }
 
@@ -148,7 +148,7 @@ export function AppHeader({
   const BackButton = backHref ? (
     <Link
       href={backHref}
-      aria-label="Back"
+      aria-label="Kembali"
       className="grid place-items-center size-10 rounded-full bg-card/80 backdrop-blur-md shadow-[0_4px_14px_-6px_oklch(0.5_0.05_330/0.25)] border border-white/60 text-foreground/80 hover:bg-card transition"
     >
       <ChevronLeft className="size-5" />
@@ -157,7 +157,7 @@ export function AppHeader({
     <button
       type="button"
       onClick={() => router.back()}
-      aria-label="Back"
+      aria-label="Kembali"
       className="grid place-items-center size-10 rounded-full bg-card/80 backdrop-blur-md shadow-[0_4px_14px_-6px_oklch(0.5_0.05_330/0.25)] border border-white/60 text-foreground/80 hover:bg-card transition"
     >
       <ChevronLeft className="size-5" />
@@ -241,7 +241,7 @@ export function AppHeader({
                         className="flex items-center gap-2.5 w-full px-3 py-2.5 rounded-xl text-[13.5px] text-foreground/80 hover:bg-card transition text-left disabled:cursor-wait disabled:opacity-50"
                       >
                         <LogOut className="size-[15px]" />
-                        {signingOut ? "Signing out…" : "Sign out"}
+                        {signingOut ? "Sedang keluar…" : "Keluar"}
                       </button>
                       {signOutError && (
                         <p role="alert" className="px-3 pb-2 text-[11.5px] text-[oklch(0.55_0.18_25)]">
@@ -257,7 +257,7 @@ export function AppHeader({
                   className="ml-2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-foreground text-background text-[13px] font-medium tracking-tight hover:bg-foreground/90 transition"
                 >
                   <LogIn className="size-[14px]" />
-                  Sign in
+                  Masuk
                 </Link>
               ) : null}
             </nav>
@@ -293,7 +293,7 @@ export function AppHeader({
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
+            aria-label="Buka menu"
             aria-expanded={menuOpen}
             className="grid place-items-center size-10 rounded-full bg-card/80 backdrop-blur-md shadow-[0_4px_14px_-6px_oklch(0.5_0.05_330/0.25)] border border-white/60 text-foreground/80 hover:bg-card transition shrink-0"
           >
@@ -313,7 +313,7 @@ export function AppHeader({
         {/* Backdrop */}
         <button
           type="button"
-          aria-label="Close menu"
+          aria-label="Tutup menu"
           onClick={() => setMenuOpen(false)}
           className="absolute inset-0 bg-foreground/30 backdrop-blur-sm"
         />
@@ -334,7 +334,7 @@ export function AppHeader({
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              aria-label="Close menu"
+              aria-label="Tutup menu"
               className="grid place-items-center size-10 rounded-full bg-card/80 border border-white/60 text-foreground/80 hover:bg-card transition"
             >
               <X className="size-5" />
@@ -366,10 +366,10 @@ export function AppHeader({
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="text-[14px] font-medium tracking-tight text-foreground">
-                    Sign in
+                    Masuk
                   </p>
                   <p className="text-[12px] text-muted-foreground">
-                    Save your sessions and reports
+                    Simpan sesi dan laporanmu
                   </p>
                 </div>
               </Link>
@@ -402,7 +402,7 @@ export function AppHeader({
                     className="px-4 pt-4 pb-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
                     aria-hidden
                   >
-                    On this page
+                    Di halaman ini
                   </li>
                   {LANDING_NAV_ITEMS.map((item) => (
                     <li key={item.href}>
@@ -432,7 +432,7 @@ export function AppHeader({
                     <span className="grid place-items-center size-9 rounded-xl bg-card border border-foreground/5 text-foreground/70">
                       <LogOut className="size-[17px]" />
                     </span>
-                    {signingOut ? "Signing out…" : "Sign out"}
+                    {signingOut ? "Sedang keluar…" : "Keluar"}
                   </button>
                   {signOutError && (
                     <p role="alert" className="px-4 pb-2 text-[12px] text-[oklch(0.55_0.18_25)]">
@@ -450,10 +450,10 @@ export function AppHeader({
               onClick={() => setMenuOpen(false)}
               className="flex items-center justify-center gap-2 h-12 rounded-full bg-foreground text-background text-[14.5px] font-medium tracking-tight active:scale-[0.99] transition"
             >
-              Start a session
+              Mulai sesi
             </Link>
             <p className="mt-3 text-center text-[11.5px] text-muted-foreground tracking-wide">
-            Cogniflip · AI voice assistant
+            Cogniflip · Belajar dengan mengajar
             </p>
           </div>
         </aside>

@@ -99,7 +99,7 @@ export function OnboardingOverlay({ userName, onClose }: OnboardingOverlayProps)
             aria-valuemin={1}
             aria-valuemax={TOTAL}
             aria-valuenow={step + 1}
-            aria-label={`Step ${step + 1} of ${TOTAL}`}
+            aria-label={`Langkah ${step + 1} dari ${TOTAL}`}
           >
             {Array.from({ length: TOTAL }).map((_, i) => (
               <span
@@ -119,10 +119,10 @@ export function OnboardingOverlay({ userName, onClose }: OnboardingOverlayProps)
           <button
             type="button"
             onClick={onClose}
-            aria-label="Skip onboarding"
+            aria-label="Lewati pengenalan"
             className="text-muted-foreground hover:text-foreground/80 text-[12.5px] tracking-tight inline-flex items-center gap-1 px-2 py-1 -mr-1 rounded-full transition"
           >
-            Skip
+            Lewati
             <X className="size-3.5" aria-hidden />
           </button>
         </div>
@@ -141,7 +141,7 @@ export function OnboardingOverlay({ userName, onClose }: OnboardingOverlayProps)
             className="text-[13.5px] font-medium tracking-tight inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-foreground/70 hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
-            Back
+            Kembali
           </button>
           <button
             ref={primaryRef}
@@ -149,7 +149,7 @@ export function OnboardingOverlay({ userName, onClose }: OnboardingOverlayProps)
             onClick={isLast ? finish : next}
             className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-foreground text-background text-[13.5px] font-medium tracking-tight shadow-[0_10px_24px_-12px_oklch(0.2_0.02_60/0.5)] active:scale-[0.99] hover:bg-foreground/90 transition"
           >
-            {isLast ? "Get started" : "Next"}
+            {isLast ? "Mulai mengajar" : "Lanjut"}
             <ArrowRight className="size-3.5" aria-hidden />
           </button>
         </div>
@@ -168,26 +168,26 @@ const STEPS: Array<{
   hint?: string
 }> = [
   {
-    title: (name) => `Hi ${name.split(" ")[0]}, meet Cogniflip.`,
+    title: (name) => `Hai ${name.split(" ")[0]}, kali ini kamu yang jadi pengajar.`,
     description:
-      "A voice coach that listens, replies in real time, and scores every session so your next take is sharper than the last.",
+      "Di Cogniflip, kamu mengajari murid virtual berbasis AI. Cara terbaik memahami sebuah konsep adalah dengan menjelaskannya ke orang lain.",
   },
   {
-    title: () => "Start with anything on your mind.",
+    title: () => "Pilih topik dan persona murid.",
     description:
-      "Pitch a startup, prep an interview, rehearse a toast, work out a stoic reflection — Cogniflip rolls with it. Pick a persona to set the tone.",
-    hint: "Tap a chip or type your own",
+      "Pilih materi yang sedang kamu pelajari, misalnya fotosintesis atau hukum Newton. Lalu pilih persona murid: The Friend, The Strict, The Socratic, The Comedian, atau The NAIN.",
+    hint: "Ketuk saran topik atau ketik sendiri",
   },
   {
-    title: () => "Hold space, then speak.",
+    title: () => "Jelaskan lewat suara atau ketik.",
     description:
-      "Cogniflip listens until you pause, replies in voice, and you can cut in at any time. On mobile, hold the orb. On desktop, hold the spacebar.",
-    hint: "Press space · Tap to talk",
+      "Tekan dan tahan Hold to Talk untuk menjelaskan dengan suara, atau ketik penjelasanmu. Murid virtual akan bertanya balik seperti murid sungguhan.",
+    hint: "Hold to Talk · atau ketik",
   },
   {
-    title: () => "Every session ends with a coach report.",
+    title: () => "Dapatkan laporan dan Coach Moment.",
     description:
-      "Clarity, depth, pacing, charisma — scored on a 0–100 scale with a coach moment that points out exactly what to work on next.",
+      "Di akhir sesi, Agen Dosen Penilai menilai pemahamanmu pada Clarity, Depth, Pacing, dan Charisma (skala 0–100), lalu memberi Coach Moment tentang apa yang perlu kamu perkuat.",
   },
 ]
 
@@ -275,7 +275,7 @@ function Step1Visual({ orbSize }: { orbSize: number }) {
 
 /* ─── Step 2 — typewriter topic input + chip suggestions ─── */
 function Step2Visual() {
-  const fullText = "Help me prep for a tough interview"
+  const fullText = "Fotosintesis pada tumbuhan"
   const [typed, setTyped] = useState("")
   useEffect(() => {
     let i = 0
@@ -286,12 +286,12 @@ function Step2Visual() {
     }, 55)
     return () => clearInterval(id)
   }, [])
-  const chips = ["Pitch a startup", "Stoic reflection", "Rehearse a toast"]
+  const chips = ["The Friend", "The Socratic", "The Strict"]
   return (
     <div className="w-full max-w-sm space-y-3">
       <div className="rounded-2xl bg-background/80 border border-white/70 shadow-[inset_0_1px_0_oklch(1_0_0/0.6)] px-4 py-4">
         <div className="text-[10.5px] uppercase tracking-[0.18em] text-muted-foreground mb-1.5">
-          Topic
+          Topik
         </div>
         <div className="text-[15px] font-medium tracking-tight min-h-[22px] flex items-center">
           {typed}
@@ -352,7 +352,7 @@ function Step3Visual({ orbSize }: { orbSize: number }) {
         key={phase}
         className="text-[13px] tracking-tight text-muted-foreground tabular-nums animate-float-up"
       >
-        {phase === "listening" ? "You're speaking…" : "Cogniflip replies…"}
+        {phase === "listening" ? "Kamu sedang menjelaskan…" : "Murid virtual bertanya…"}
       </p>
     </div>
   )
@@ -427,7 +427,7 @@ function Step4Visual() {
               {count}
             </div>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
-              Overall
+              Skor
             </div>
           </div>
         </div>

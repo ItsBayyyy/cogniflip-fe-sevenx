@@ -28,27 +28,27 @@ const PERSONA_META: Record<
   { label: string; Icon: typeof HeartHandshake; tone: string }
 > = {
   friendly: {
-    label: "Friend",
+    label: "The Friend",
     Icon: HeartHandshake,
     tone: "oklch(0.78 0.16 30)",
   },
   strict: {
-    label: "Strict",
+    label: "The Strict",
     Icon: GraduationCap,
     tone: "oklch(0.7 0.18 350)",
   },
   socratic: {
-    label: "Socratic",
+    label: "The Socratic",
     Icon: Brain,
     tone: "oklch(0.7 0.18 280)",
   },
   comedian: {
-    label: "Comedian",
+    label: "The Comedian",
     Icon: Laugh,
     tone: "oklch(0.76 0.17 70)",
   },
   nain: {
-    label: "NAIN",
+    label: "The NAIN",
     Icon: Megaphone,
     tone: "oklch(0.67 0.2 25)",
   },
@@ -56,20 +56,20 @@ const PERSONA_META: Record<
 
 /**
  * Lightweight relative time formatter. Avoids a date-fns dep for one piece
- * of UI. Reads "just now / 2m ago / 3h ago / 4d ago / Mar 14".
+ * of UI. Reads "baru saja / 2 menit lalu / 3 jam lalu / 4 hari lalu / 14 Mar".
  */
 function formatRelative(iso: string): string {
   const t = new Date(iso).getTime()
   if (!Number.isFinite(t)) return ""
   const diff = Date.now() - t
   const m = Math.round(diff / 60000)
-  if (m < 1) return "just now"
-  if (m < 60) return `${m}m ago`
+  if (m < 1) return "baru saja"
+  if (m < 60) return `${m} menit lalu`
   const h = Math.round(m / 60)
-  if (h < 24) return `${h}h ago`
+  if (h < 24) return `${h} jam lalu`
   const d = Math.round(h / 24)
-  if (d < 7) return `${d}d ago`
-  return new Date(iso).toLocaleDateString(undefined, {
+  if (d < 7) return `${d} hari lalu`
+  return new Date(iso).toLocaleDateString("id-ID", {
     month: "short",
     day: "numeric",
     year: new Date(iso).getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
@@ -95,7 +95,7 @@ function ReportsInner() {
         setItems(sorted)
       } catch {
         if (!active) return
-        setError("Could not load your reports. Please try again.")
+        setError("Riwayat laporanmu gagal dimuat. Silakan muat ulang halaman ini.")
       } finally {
         if (active) setLoading(false)
       }
@@ -110,16 +110,16 @@ function ReportsInner() {
 
   return (
     <PhoneShell size="wide">
-      <AppHeader title="Your reports" subtitle="Past sessions" backHref="/" />
+      <AppHeader title="Laporanmu" subtitle="Sesi sebelumnya" backHref="/" />
 
       <main className="px-4 sm:px-8 pb-12 pt-6 sm:pt-8 lg:pt-2">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
             <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-              History
+              Riwayat
             </p>
             <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-tight mt-1">
-              Your reports
+              Laporanmu
             </h1>
           </div>
           <Link
@@ -127,7 +127,7 @@ function ReportsInner() {
             className="hidden sm:inline-flex items-center gap-2 h-11 px-5 rounded-full bg-foreground text-background text-[14px] font-medium tracking-tight shadow-[0_10px_22px_-10px_oklch(0.2_0.02_60/0.5)] hover:translate-y-[-1px] transition"
           >
             <Mic className="size-[15px]" />
-            New session
+            Sesi baru
           </Link>
         </div>
 
@@ -166,7 +166,7 @@ function ReportsInner() {
               className="inline-flex w-full items-center justify-center gap-2 h-13 px-6 rounded-full bg-foreground text-background font-medium tracking-tight shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)]"
             >
               <Mic className="size-[15px]" />
-              New session
+              Sesi baru
             </Link>
           </div>
         )}
@@ -212,7 +212,7 @@ function ReportCard({ item }: { item: SessionListItem }) {
 
         <div className="flex-1 min-w-0">
           <p className="text-[15px] sm:text-[16px] font-medium tracking-tight line-clamp-1 text-pretty">
-            {item.topic || "Untitled session"}
+            {item.topic || "Sesi tanpa judul"}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
@@ -247,26 +247,27 @@ function EmptyState() {
         <VoiceOrb state="idle" size={140} amplitude={0.18} />
       </div>
       <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-        Nothing yet
+        Belum ada sesi
       </p>
       <h2 className="text-[22px] sm:text-[26px] font-semibold tracking-tight mt-1.5 text-balance">
-        Your reports will live here
+        Laporan mengajarmu akan tersimpan di sini
       </h2>
       <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted-foreground max-w-sm text-pretty">
-        Finish a voice session and you&apos;ll get a clarity, depth, pacing, and
-        charisma breakdown — every one of them saved here for review.
+        Ajari murid virtual satu topik, dan kamu akan mendapat penilaian Clarity, Depth,
+        Pacing, dan Charisma beserta Coach Moment. Semuanya tersimpan di sini untuk
+        kamu pelajari lagi.
       </p>
       <Link
         href="/setup"
         className="mt-6 inline-flex items-center gap-2 h-13 px-7 rounded-full bg-foreground text-background font-medium tracking-tight shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)] active:scale-[0.99] transition"
       >
         <Mic className="size-[15px]" />
-        Start your first session
+        Mulai sesi pertamamu
         <ArrowRight className="size-4" />
       </Link>
       <p className="mt-3 text-[12.5px] text-muted-foreground inline-flex items-center gap-1.5">
         <FileText className="size-[13px]" />
-        Reports unlock automatically after each session.
+        Laporan otomatis terbuka setiap kali sesi selesai.
       </p>
     </div>
   )
