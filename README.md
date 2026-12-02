@@ -134,6 +134,7 @@ Aplikasi tersedia di `http://localhost:3000`.
 |---|---:|---|---|
 | `COGNIFLIP_API_BASE_URL` | Ya | Server-only | Base URL FastAPI beserta prefix `/api/v1`. |
 | `SITE_URL` | Ya | Server-only | Base URL publik frontend untuk metadata. |
+| `BFF_SHARED_SECRET` | Disarankan | Server-only | Kunci yang sama dengan backend; BFF meneruskan IP pengunjung (`X-Client-IP`) agar rate limit berlaku per pengunjung, bukan per IP server. |
 | `NEXT_PUBLIC_DEMO_MODE` | Tidak | Public (build time) | `true` menambahkan tombol kalimat siap pakai di atas kotak ketik pada halaman sesi. Default mati. |
 | `NEXT_PUBLIC_DEMO_LINES` | Tidak | Public (build time) | Kalimat siap pakai untuk panel demo, dipisah `\|`. |
 

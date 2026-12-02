@@ -35,6 +35,14 @@ function isSameOriginRequest(request: NextRequest): boolean {
   return !fetchSite || fetchSite === "same-origin" || fetchSite === "same-site" || fetchSite === "none"
 }
 
+// Set by the hosting edge (Vercel), not by the browser, so it reflects the visitor.
+function clientIpOf(request: NextRequest): string | null {
+  const real = request.headers.get("x-real-ip")?.trim()
+  if (real) return real
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+  return forwarded || null
+}
+
 function responseHeaders(upstream: Response): Headers {
   const headers = new Headers()
   for (const [key, value] of upstream.headers) {
@@ -81,6 +89,15 @@ async function relay(
 
   const token = cookieStore.get(sessionCookie)?.value
   if (token) headers.set("Authorization", `Bearer ${token}`)
+
+  // Every visitor reaches the API from this server's IP, so pass the visitor's
+  // IP for per-visitor rate limits. The backend trusts it only with the secret.
+  const bffSecret = process.env.BFF_SHARED_SECRET
+  const clientIp = clientIpOf(request)
+  if (bffSecret && clientIp) {
+    headers.set("X-BFF-Secret", bffSecret)
+    headers.set("X-Client-IP", clientIp)
+  }
 
   const body =
     request.method === "GET" || request.method === "HEAD"
