@@ -10,8 +10,6 @@ const nextConfig = {
     root: process.cwd(),
   },
   
-  allowedDevOrigins: ['192.168.56.1', 'localhost', 'bcb4-103-135-24-185.ngrok-free.app'],
-  
   async headers() {
     return [
       {
