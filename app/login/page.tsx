@@ -139,7 +139,7 @@ function LoginInner() {
         const result = await signUp(name.trim(), email.trim(), password)
         setSubmitting(false)
         if (!result.ok) {
-            setError(result.error)
+            setError(`${result.error} Kalau pendaftaran lewat email belum bisa, pakai saja tombol "Coba sebagai juri (akun demo)".`)
             return
         }
         // Do not reveal whether the address already belongs to a verified
@@ -151,7 +151,7 @@ function LoginInner() {
         const result = await verifyOtp(email.trim(), otp.trim())
         setSubmitting(false)
         if (!result.ok) {
-            setError(result.error)
+            setError(`${result.error} Kalau pendaftaran lewat email belum bisa, pakai saja tombol "Coba sebagai juri (akun demo)".`)
             return
         }
         clearPendingVerify()
@@ -166,7 +166,7 @@ function LoginInner() {
         setMode("reset_otp")
         setCooldown(60)
         savePendingVerify(email.trim(), "reset_otp")
-        setSuccessMsg("We sent a 6-digit reset code to your email.")
+        setSuccessMsg("Kami sudah mengirim 6 digit kode reset ke email kamu.")
     } else if (mode === "reset_otp") {
         const result = await verifyResetPasswordCode(email.trim(), otp.trim())
         setSubmitting(false)
@@ -175,11 +175,11 @@ function LoginInner() {
             return
         }
         setMode("reset_password")
-        setSuccessMsg("Reset code verified! Please enter your new password.")
+        setSuccessMsg("Kode reset terverifikasi! Sekarang buat kata sandi barumu.")
     } else if (mode === "reset_password") {
         if (newPassword !== confirmPassword) {
             setSubmitting(false)
-            setError("Passwords do not match.")
+            setError("Kata sandi tidak cocok.")
             return
         }
         const result = await confirmPasswordReset(email.trim(), otp.trim(), newPassword)
@@ -194,7 +194,7 @@ function LoginInner() {
         setNewPassword("")
         setConfirmPassword("")
         setOtp("")
-        setSuccessMsg(result.detail || "Password reset successfully. Please sign in.")
+        setSuccessMsg("Kata sandi berhasil direset. Silakan masuk.")
     }
   }
 
@@ -210,11 +210,11 @@ function LoginInner() {
           try {
             window.sessionStorage.setItem(PENDING_OTP_TIME_KEY, Date.now().toString())
           } catch {}
-          setSuccessMsg(mode === "reset_otp" ? "New reset code sent to your email." : "New code sent to your email.")
+          setSuccessMsg(mode === "reset_otp" ? "Kode reset baru sudah dikirim ke email kamu." : "Kode baru sudah dikirim ke email kamu.")
       } else {
-          setError(res.error)
+          setError(mode === "verify" ? `${res.error} Kalau pendaftaran lewat email belum bisa, pakai saja tombol "Coba sebagai juri (akun demo)".` : res.error)
           // Synchronize cooldown timer if backend returned remaining seconds (e.g., "wait 45 seconds")
-          const match = res.error.match(/wait (\d+) seconds/i)
+          const match = res.error.match(/(?:wait|tunggu) (\d+) (?:seconds|detik)/i)
           if (match && match[1]) {
               setCooldown(parseInt(match[1], 10))
           }
@@ -252,13 +252,13 @@ function LoginInner() {
             </div>
             <div className="space-y-3 max-w-md text-center lg:text-left">
               <p className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
-                Welcome back
+                Belajar dengan mengajar
               </p>
               <h2 className="text-[32px] xl:text-[40px] font-semibold tracking-tight leading-[1.05] text-balance">
-                Pick up where your voice left off.
+                Paham betul? Coba jelaskan.
               </h2>
               <p className="text-[15px] text-muted-foreground leading-relaxed text-pretty">
-                Your sessions, reports, and personas — all waiting for you.
+                Ajari murid virtual sebuah topik, lalu lihat di mana pemahamanmu masih bolong. Sesi dan laporanmu tersimpan di sini.
               </p>
             </div>
           </div>
@@ -270,35 +270,65 @@ function LoginInner() {
               </div>
               <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-tight text-balance">
                 {mode === "signin"
-                  ? "Welcome back"
+                  ? "Selamat datang kembali"
                   : mode === "signup"
-                  ? "Create your account"
+                  ? "Buat akunmu"
                   : mode === "signup_result"
-                  ? "Check your inbox"
+                  ? "Cek kotak masukmu"
                   : mode === "verify" || mode === "reset_otp"
-                  ? "Check your email"
+                  ? "Cek email kamu"
                   : mode === "forgot"
-                  ? "Reset your password"
-                  : "Set new password"}
+                  ? "Reset kata sandi"
+                  : "Buat kata sandi baru"}
               </h1>
               <p className="text-[14px] text-muted-foreground leading-relaxed text-pretty max-w-sm mx-auto">
                 {mode === "signin"
-                  ? "Sign in to start a new session or revisit a report."
+                  ? "Masuk untuk memulai sesi baru atau membuka laporan sebelumnya."
                   : mode === "signup"
-                  ? "It only takes a moment. No credit card, no setup."
+                  ? "Cuma sebentar. Gratis, tanpa ribet."
                   : mode === "signup_result"
-                  ? "Continue with verification, or sign in if you already have an account."
+                  ? "Lanjutkan verifikasi, atau masuk kalau kamu sudah punya akun."
                   : mode === "verify"
-                  ? "We've sent a 6-digit verification code to your email."
+                  ? "Kami sudah mengirim 6 digit kode verifikasi ke email kamu."
                   : mode === "forgot"
-                  ? "Enter your email address and we'll send you a 6-digit reset code."
+                  ? "Masukkan alamat email kamu, nanti kami kirim 6 digit kode reset."
                   : mode === "reset_otp"
-                  ? "We've sent a 6-digit password reset code to your email."
-                  : "Enter your strong new password below."}
+                  ? "Kami sudah mengirim 6 digit kode reset kata sandi ke email kamu."
+                  : "Masukkan kata sandi baru yang kuat di bawah ini."}
               </p>
             </div>
 
             <div className="rounded-3xl bg-card/85 backdrop-blur-xl border border-white/60 shadow-[0_20px_60px_-24px_oklch(0.5_0.05_330/0.45)] p-5 sm:p-7">
+              {(mode === "signin" || mode === "signup") && (
+                <div className="mb-6 space-y-3">
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={handleDemoLogin}
+                    className={cn(
+                      "w-full h-13 sm:h-14 rounded-full font-medium tracking-tight transition flex items-center justify-center gap-2",
+                      "shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)]",
+                      submitting
+                        ? "bg-foreground/40 text-background/80 cursor-not-allowed"
+                        : "bg-foreground text-background active:scale-[0.99] hover:bg-foreground/90",
+                    )}
+                  >
+                    Coba sebagai juri (akun demo)
+                    <ArrowRight className="size-4" />
+                  </button>
+                  <p className="text-center text-[12px] leading-relaxed text-muted-foreground">
+                    Tanpa daftar, tanpa kata sandi. Kami siapkan ruang belajar pribadi sementara khusus untukmu.
+                  </p>
+                  <div className="flex items-center gap-3 pt-1" aria-hidden>
+                    <span className="h-px flex-1 bg-foreground/10" />
+                    <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                      atau pakai email
+                    </span>
+                    <span className="h-px flex-1 bg-foreground/10" />
+                  </div>
+                </div>
+              )}
+
               {(mode === "signin" || mode === "signup" || mode === "signup_result") && (
                   <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-foreground/5 mb-6">
                     <button
@@ -316,7 +346,7 @@ function LoginInner() {
                       )}
                       aria-pressed={mode === "signin"}
                     >
-                      Sign in
+                      Masuk
                     </button>
                     <button
                       type="button"
@@ -333,7 +363,7 @@ function LoginInner() {
                       )}
                       aria-pressed={mode === "signup"}
                     >
-                      Create account
+                      Daftar
                     </button>
                   </div>
               )}
@@ -341,31 +371,31 @@ function LoginInner() {
               <div className="hidden lg:block mb-5 space-y-1">
                 <h1 className="text-[24px] font-semibold tracking-tight">
                   {mode === "signin"
-                    ? "Sign in"
+                    ? "Masuk"
                     : mode === "signup"
-                    ? "Create your account"
+                    ? "Buat akunmu"
                     : mode === "signup_result"
-                    ? "Check your inbox"
+                    ? "Cek kotak masukmu"
                     : mode === "verify" || mode === "reset_otp"
-                    ? "Check your email"
+                    ? "Cek email kamu"
                     : mode === "forgot"
-                    ? "Reset your password"
-                    : "Set new password"}
+                    ? "Reset kata sandi"
+                    : "Buat kata sandi baru"}
                 </h1>
                 <p className="text-[13.5px] text-muted-foreground leading-relaxed">
                   {mode === "signin"
-                    ? "Use your email and password to continue."
+                    ? "Gunakan email dan kata sandi kamu untuk melanjutkan."
                     : mode === "signup"
-                    ? "Just a name, an email, and a password."
+                    ? "Cukup nama, email, dan kata sandi."
                     : mode === "signup_result"
-                    ? "For your privacy, we don't reveal whether an account already exists."
+                    ? "Demi privasimu, kami tidak memberi tahu apakah sebuah akun sudah terdaftar."
                     : mode === "verify"
-                    ? "Enter the 6-digit code we sent you."
+                    ? "Masukkan 6 digit kode yang kami kirim."
                     : mode === "forgot"
-                    ? "Enter your email to receive a password reset code."
+                    ? "Masukkan email kamu untuk menerima kode reset kata sandi."
                     : mode === "reset_otp"
-                    ? "Enter the 6-digit reset code sent to your email."
-                    : "Enter and confirm your new password below."}
+                    ? "Masukkan 6 digit kode reset yang dikirim ke email kamu."
+                    : "Masukkan lalu konfirmasi kata sandi barumu di bawah ini."}
                 </p>
               </div>
 
@@ -376,11 +406,11 @@ function LoginInner() {
                     className="rounded-2xl border border-foreground/10 bg-foreground/[0.035] p-4 space-y-2"
                   >
                     <p className="text-[14px] font-medium tracking-tight text-foreground">
-                      Check your email
+                      Cek email kamu
                     </p>
                     <p className="text-[13px] leading-relaxed text-muted-foreground">
-                      If this email needs verification, we sent a 6-digit code. If you already
-                      have an account, sign in with your existing password instead.
+                      Kalau email ini perlu diverifikasi, kami sudah mengirim 6 digit kode. Kalau kamu
+                      sudah punya akun, masuk saja dengan kata sandi yang biasa kamu pakai.
                     </p>
                   </div>
                 )}
@@ -388,7 +418,7 @@ function LoginInner() {
                 {mode === "signup" && (
                   <Field
                     id="name"
-                    label="Name"
+                    label="Nama"
                     icon={<User className="size-[16px]" />}
                   >
                     <input
@@ -396,7 +426,7 @@ function LoginInner() {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Ada Lovelace"
+                      placeholder="Budi Santoso"
                       autoComplete="name"
                       required
                       className="w-full bg-transparent outline-none text-[15px] tracking-tight placeholder:text-muted-foreground/60"
@@ -411,7 +441,7 @@ function LoginInner() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@domain.com"
+                        placeholder="kamu@email.com"
                         autoComplete="email"
                         required
                         className="w-full bg-transparent outline-none text-[15px] tracking-tight placeholder:text-muted-foreground/60"
@@ -423,13 +453,13 @@ function LoginInner() {
                     <div>
                       <Field
                         id="password"
-                        label="Password"
+                        label="Kata sandi"
                         icon={<Lock className="size-[16px]" />}
                         rightSlot={
                           <button
                             type="button"
                             onClick={() => setShowPassword((v) => !v)}
-                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
                             className="text-muted-foreground hover:text-foreground/80 transition p-1 -mr-1"
                           >
                             {showPassword ? (
@@ -445,7 +475,7 @@ function LoginInner() {
                           type={showPassword ? "text" : "password"}
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
-                          placeholder={mode === "signup" ? "At least 8 chars, 1 uppercase, 1 digit" : "••••••••"}
+                          placeholder={mode === "signup" ? "Min. 8 karakter, 1 huruf kapital, 1 angka" : "••••••••"}
                           autoComplete={mode === "signup" ? "new-password" : "current-password"}
                           required
                           minLength={4}
@@ -463,7 +493,7 @@ function LoginInner() {
                             }}
                             className="text-[12.5px] text-muted-foreground hover:text-foreground font-medium transition"
                           >
-                            Forgot password?
+                            Lupa kata sandi?
                           </button>
                         </div>
                       )}
@@ -473,7 +503,7 @@ function LoginInner() {
                 {(mode === "verify" || mode === "reset_otp") && (
                     <Field
                       id="otp"
-                      label="6-Digit Code"
+                      label="Kode 6 digit"
                       icon={<ShieldCheck className="size-[16px]" />}
                     >
                       <input
@@ -494,7 +524,7 @@ function LoginInner() {
                     <>
                       <Field
                         id="newPassword"
-                        label="New Password"
+                        label="Kata sandi baru"
                         icon={<Lock className="size-[16px]" />}
                       >
                         <input
@@ -502,7 +532,7 @@ function LoginInner() {
                           type="password"
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
-                          placeholder="At least 8 chars, 1 uppercase, 1 digit"
+                          placeholder="Min. 8 karakter, 1 huruf kapital, 1 angka"
                           required
                           minLength={8}
                           className="w-full bg-transparent outline-none text-[15px] tracking-tight placeholder:text-muted-foreground/60"
@@ -511,7 +541,7 @@ function LoginInner() {
 
                       <Field
                         id="confirmPassword"
-                        label="Confirm New Password"
+                        label="Konfirmasi kata sandi baru"
                         icon={<Lock className="size-[16px]" />}
                       >
                         <input
@@ -519,7 +549,7 @@ function LoginInner() {
                           type="password"
                           value={confirmPassword}
                           onChange={(e) => setConfirmPassword(e.target.value)}
-                          placeholder="Re-enter new password"
+                          placeholder="Ketik ulang kata sandi baru"
                           required
                           minLength={8}
                           className="w-full bg-transparent outline-none text-[15px] tracking-tight placeholder:text-muted-foreground/60"
@@ -554,12 +584,12 @@ function LoginInner() {
                         onClick={() => {
                           setMode("verify")
                           setError(null)
-                          setSuccessMsg("Enter the 6-digit code from your email.")
+                          setSuccessMsg("Masukkan 6 digit kode dari email kamu.")
                           savePendingVerify(email.trim(), "verify")
                         }}
                         className="w-full h-13 sm:h-14 rounded-full bg-foreground text-background font-medium tracking-tight transition flex items-center justify-center gap-2 shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)] active:scale-[0.99] hover:bg-foreground/90"
                       >
-                        Enter verification code
+                        Masukkan kode verifikasi
                         <ArrowRight className="size-4" />
                       </button>
                       <button
@@ -569,11 +599,11 @@ function LoginInner() {
                           setMode("signin")
                           setPassword("")
                           setError(null)
-                          setSuccessMsg("Sign in with your existing account.")
+                          setSuccessMsg("Masuk dengan akun yang sudah kamu punya.")
                         }}
                         className="w-full h-11 sm:h-12 rounded-full border border-foreground/15 text-foreground font-medium tracking-tight hover:bg-foreground/5 transition"
                       >
-                        Sign in instead
+                        Masuk saja
                       </button>
                     </>
                   ) : (
@@ -581,75 +611,64 @@ function LoginInner() {
                       type="submit"
                       disabled={submitting}
                       className={cn(
-                        "w-full h-13 sm:h-14 rounded-full font-medium tracking-tight transition flex items-center justify-center gap-2",
-                        "shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)]",
-                        submitting
-                          ? "bg-foreground/40 text-background/80 cursor-not-allowed"
-                          : "bg-foreground text-background active:scale-[0.99] hover:bg-foreground/90",
+                        "w-full rounded-full font-medium tracking-tight transition flex items-center justify-center gap-2",
+                        // The demo account is the primary path on sign-in/sign-up, so the
+                        // email submit steps down to a secondary style there.
+                        mode === "signin" || mode === "signup"
+                          ? cn(
+                              "h-12 sm:h-13 border border-foreground/20 text-foreground",
+                              submitting
+                                ? "opacity-50 cursor-not-allowed"
+                                : "hover:bg-foreground/5 active:scale-[0.99]",
+                            )
+                          : cn(
+                              "h-13 sm:h-14 shadow-[0_14px_30px_-12px_oklch(0.2_0.02_60/0.5)]",
+                              submitting
+                                ? "bg-foreground/40 text-background/80 cursor-not-allowed"
+                                : "bg-foreground text-background active:scale-[0.99] hover:bg-foreground/90",
+                            ),
                       )}
                     >
                       {submitting ? (
                         <span className="flex items-center gap-2">
                           <span
-                            className="size-4 rounded-full border-2 border-background/30 border-t-background animate-spin"
+                            className={cn(
+                              "size-4 rounded-full border-2 animate-spin",
+                              mode === "signin" || mode === "signup"
+                                ? "border-foreground/30 border-t-foreground"
+                                : "border-background/30 border-t-background",
+                            )}
                             aria-hidden
                           />
                           {mode === "signin"
-                            ? "Signing in…"
+                            ? "Sedang masuk…"
                             : mode === "signup"
-                            ? "Creating account…"
+                            ? "Membuat akun…"
                             : mode === "verify"
-                            ? "Verifying…"
+                            ? "Memverifikasi…"
                             : mode === "forgot"
-                            ? "Sending reset code…"
+                            ? "Mengirim kode reset…"
                             : mode === "reset_otp"
-                            ? "Verifying reset code…"
-                            : "Resetting password…"}
+                            ? "Memverifikasi kode reset…"
+                            : "Mereset kata sandi…"}
                         </span>
                       ) : (
                         <>
                           {mode === "signin"
-                            ? "Sign in"
+                            ? "Masuk dengan email"
                             : mode === "signup"
-                            ? "Create account"
+                            ? "Daftar dengan email"
                             : mode === "verify"
-                            ? "Verify Code"
+                            ? "Verifikasi kode"
                             : mode === "forgot"
-                            ? "Send Reset Code"
+                            ? "Kirim kode reset"
                             : mode === "reset_otp"
-                            ? "Verify Reset Code"
-                            : "Reset Password"}
+                            ? "Verifikasi kode reset"
+                            : "Reset kata sandi"}
                           <ArrowRight className="size-4" />
                         </>
                       )}
                     </button>
-                  )}
-
-                  {mode === "signin" && (
-                    <>
-                      <div className="flex items-center gap-3" aria-hidden>
-                        <span className="h-px flex-1 bg-foreground/10" />
-                        <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                          Jury access
-                        </span>
-                        <span className="h-px flex-1 bg-foreground/10" />
-                      </div>
-                      <button
-                        type="button"
-                        disabled={submitting}
-                        onClick={handleDemoLogin}
-                        className={cn(
-                          "w-full h-11 sm:h-12 rounded-full font-medium tracking-tight transition",
-                          "border border-foreground/15 text-foreground hover:bg-foreground/5 active:scale-[0.99]",
-                          submitting && "opacity-50 cursor-not-allowed",
-                        )}
-                      >
-                        Continue as demo judge
-                      </button>
-                      <p className="text-center text-[11.5px] leading-relaxed text-muted-foreground">
-                        Creates a private temporary workspace. No password required.
-                      </p>
-                    </>
                   )}
 
                   {(mode === "verify" || mode === "reset_otp") && (
@@ -669,12 +688,12 @@ function LoginInner() {
                               className="size-4 rounded-full border-2 border-foreground/30 border-t-foreground animate-spin"
                               aria-hidden
                             />
-                            Resending code…
+                            Mengirim ulang kode…
                           </span>
                         ) : cooldown > 0 ? (
-                          `Resend Code in ${cooldown}s`
+                          `Kirim ulang kode dalam ${cooldown} dtk`
                         ) : (
-                          "Resend Code"
+                          "Kirim ulang kode"
                         )}
                       </button>
                   )}
@@ -684,7 +703,7 @@ function LoginInner() {
               <p className="mt-5 text-center text-[12.5px] text-muted-foreground tracking-tight">
                 {mode === "signin" && (
                   <>
-                    {"Don't have an account? "}
+                    {"Belum punya akun? "}
                     <button
                       type="button"
                       onClick={() => {
@@ -694,14 +713,14 @@ function LoginInner() {
                       }}
                       className="text-foreground font-medium hover:underline underline-offset-4"
                     >
-                      Create one
+                      Daftar sekarang
                     </button>
                   </>
                 )}
 
                 {mode === "signup" && (
                   <>
-                    {"Already have one? "}
+                    {"Sudah punya akun? "}
                     <button
                       type="button"
                       onClick={() => {
@@ -711,18 +730,18 @@ function LoginInner() {
                       }}
                       className="text-foreground font-medium hover:underline underline-offset-4"
                     >
-                      Sign in
+                      Masuk
                     </button>
                   </>
                 )}
 
                 {mode === "signup_result" && (
-                  <>Use one of the options above to continue.</>
+                  <>Pilih salah satu opsi di atas untuk melanjutkan.</>
                 )}
 
                 {mode === "forgot" && (
                   <>
-                    {"Remembered your password? "}
+                    {"Sudah ingat kata sandimu? "}
                     <button
                       type="button"
                       onClick={() => {
@@ -732,14 +751,14 @@ function LoginInner() {
                       }}
                       className="text-foreground font-medium hover:underline underline-offset-4"
                     >
-                      Sign in
+                      Masuk
                     </button>
                   </>
                 )}
 
                 {mode === "reset_otp" && (
                   <>
-                    {"Wrong email? "}
+                    {"Salah email? "}
                     <button
                       type="button"
                       onClick={() => {
@@ -750,14 +769,14 @@ function LoginInner() {
                       }}
                       className="text-foreground font-medium hover:underline underline-offset-4"
                     >
-                      Back to forgot password
+                      Kembali ke lupa kata sandi
                     </button>
                   </>
                 )}
 
                 {mode === "reset_password" && (
                   <>
-                    {"Want to sign in instead? "}
+                    {"Mau masuk saja? "}
                     <button
                       type="button"
                       onClick={() => {
@@ -768,14 +787,14 @@ function LoginInner() {
                       }}
                       className="text-foreground font-medium hover:underline underline-offset-4"
                     >
-                      Sign in
+                      Masuk
                     </button>
                   </>
                 )}
 
                 {mode === "verify" && (
                   <>
-                    {"Wrong email? "}
+                    {"Salah email? "}
                     <button
                       type="button"
                       onClick={() => {
@@ -786,7 +805,7 @@ function LoginInner() {
                       }}
                       className="text-foreground font-medium hover:underline underline-offset-4"
                     >
-                      Back to sign up
+                      Kembali ke pendaftaran
                     </button>
                   </>
                 )}
@@ -794,7 +813,7 @@ function LoginInner() {
             </div>
 
             <p className="mt-5 text-center text-[11.5px] text-muted-foreground tracking-wide px-4">
-              By continuing you agree to our Terms and acknowledge our Privacy Notice.
+              Dengan melanjutkan, kamu menyetujui Ketentuan Layanan dan Pemberitahuan Privasi kami.
             </p>
           </div>
         </div>

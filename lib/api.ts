@@ -100,14 +100,14 @@ function authHeaders(extra: Record<string, string> = {}): HeadersInit {
 }
 
 function safeErrorMessage(status: number): string {
-  if (status === 400 || status === 422) return "The request is invalid. Please check your input."
-  if (status === 401) return "Your session has expired. Please sign in again."
-  if (status === 403) return "You do not have permission to perform this action."
-  if (status === 404) return "The requested resource was not found."
-  if (status === 413) return "The uploaded file is too large."
-  if (status === 415) return "This file type is not supported."
-  if (status === 429) return "Too many attempts. Please wait before trying again."
-  return "The service is temporarily unavailable. Please try again."
+  if (status === 400 || status === 422) return "Permintaan tidak valid. Coba periksa lagi isianmu."
+  if (status === 401) return "Sesi login kamu sudah berakhir. Silakan masuk lagi."
+  if (status === 403) return "Kamu tidak punya izin untuk melakukan tindakan ini."
+  if (status === 404) return "Data yang kamu cari tidak ditemukan."
+  if (status === 413) return "Ukuran file yang diunggah terlalu besar."
+  if (status === 415) return "Jenis file ini tidak didukung."
+  if (status === 429) return "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi."
+  return "Layanan sedang tidak tersedia. Coba lagi sebentar lagi."
 }
 
 async function safeErrorCode(res: Response): Promise<ApiErrorCode | undefined> {
@@ -204,7 +204,7 @@ export async function streamMessage(
   )
 
   if (!res.ok || !res.body) {
-    throw new ApiError("Stream connection failed. Please try again.", res.status)
+    throw new ApiError("Koneksi ke murid virtual terputus. Coba lagi.", res.status)
   }
 
   const reader = res.body.getReader()
@@ -278,7 +278,7 @@ export async function transcribeAudio(blob: Blob, sessionId: string): Promise<st
     body: form,
   })
   if (!res.ok) {
-    throw new ApiError(`Transcription failed: ${res.status} ${res.statusText}`, res.status)
+    throw new ApiError(`Gagal mengubah suara menjadi teks (${res.status}). Coba lagi.`, res.status)
   }
   const data = (await res.json()) as { text: string }
   return data.text
@@ -294,7 +294,7 @@ export async function speakText(text: string, signal?: AbortSignal): Promise<Blo
     signal,
   })
   if (!res.ok) {
-    throw new ApiError(`TTS failed: ${res.status} ${res.statusText}`, res.status)
+    throw new ApiError(`Gagal memutar suara murid virtual (${res.status}). Coba lagi.`, res.status)
   }
   return res.blob()
 }

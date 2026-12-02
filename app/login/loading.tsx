@@ -1,5 +1,5 @@
 import { PageLoader } from "@/components/page-loader"
 
 export default function Loading() {
-  return <PageLoader label="Signing you in" />
+  return <PageLoader label="Sedang memproses masuk" />
 }

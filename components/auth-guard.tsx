@@ -33,7 +33,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
             aria-hidden
           />
           <p className="text-[13px] tracking-tight text-muted-foreground">
-            Checking your session…
+            Memeriksa sesi kamu…
           </p>
         </div>
       </div>

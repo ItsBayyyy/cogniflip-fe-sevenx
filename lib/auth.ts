@@ -92,18 +92,20 @@ async function readJson(res: Response): Promise<Record<string, unknown>> {
 
 function extractError(res: Response, data: Record<string, unknown>, fallback: string): string {
   if (res.status === 429) {
-    // The reset cooldown explains itself ("Please wait 45 seconds…"); the
-    // login page parses that text to sync its resend timer.
-    if (typeof data.detail === "string" && /wait \d+ seconds/i.test(data.detail)) {
-      return data.detail
+    // The reset cooldown explains itself ("Please wait 45 seconds…"); it is
+    // re-phrased in Indonesian ("Tunggu 45 detik") and the login page parses
+    // that text to sync its resend timer.
+    if (typeof data.detail === "string") {
+      const wait = data.detail.match(/wait (\d+) seconds/i)
+      if (wait) return `Terlalu sering mencoba. Tunggu ${wait[1]} detik sebelum mencoba lagi.`
     }
     const retryAfter = Number(res.headers.get("retry-after"))
     return retryAfter > 0
-      ? `Too many attempts. Please wait ${retryAfter} seconds before trying again.`
-      : "Too many attempts. Please wait before trying again."
+      ? `Terlalu banyak percobaan. Tunggu ${retryAfter} detik sebelum mencoba lagi.`
+      : "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi."
   }
-  if (res.status === 422) return "Please check the submitted fields."
-  if (res.status >= 500) return "The service is temporarily unavailable. Please try again in a moment."
+  if (res.status === 422) return "Coba periksa lagi isian formulirmu."
+  if (res.status >= 500) return "Layanan sedang tidak tersedia. Coba lagi sebentar lagi."
   return fallback
 }
 
@@ -111,9 +113,9 @@ export async function signIn(
   email: string,
   password: string,
 ): Promise<{ ok: true; user: AuthUser } | { ok: false; error: string }> {
-  if (!isValidEmail(email)) return { ok: false, error: "Please enter a valid email." }
-  if (password.length < 4) return { ok: false, error: "Password is too short." }
-  if (!isBcryptCompatible(password)) return { ok: false, error: "Password is too long." }
+  if (!isValidEmail(email)) return { ok: false, error: "Masukkan alamat email yang valid." }
+  if (password.length < 4) return { ok: false, error: "Kata sandi terlalu pendek." }
+  if (!isBcryptCompatible(password)) return { ok: false, error: "Kata sandi terlalu panjang." }
 
   try {
     const res = await fetch(`${API_URL}/login`, {
@@ -124,13 +126,13 @@ export async function signIn(
     })
     const data = await readJson(res)
     if (!res.ok) {
-        return { ok: false, error: extractError(res, data, "Invalid email or password.") }
+        return { ok: false, error: extractError(res, data, "Email atau kata sandi salah.") }
     }
 
     notifyAuthChange()
     return { ok: true, user: data.user as AuthUser }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
 
@@ -139,13 +141,13 @@ export async function signUp(
   email: string,
   password: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (!name.trim()) return { ok: false, error: "Please enter your name." }
-  if (name.trim().length > 100) return { ok: false, error: "Name must be at most 100 characters." }
-  if (!isValidEmail(email)) return { ok: false, error: "Please enter a valid email." }
-  if (password.length < 8) return { ok: false, error: "Password must be at least 8 characters." }
-  if (!/[A-Z]/.test(password)) return { ok: false, error: "Password must contain at least one uppercase letter." }
-  if (!/\d/.test(password)) return { ok: false, error: "Password must contain at least one digit." }
-  if (!isBcryptCompatible(password)) return { ok: false, error: "Password is too long." }
+  if (!name.trim()) return { ok: false, error: "Masukkan namamu." }
+  if (name.trim().length > 100) return { ok: false, error: "Nama maksimal 100 karakter." }
+  if (!isValidEmail(email)) return { ok: false, error: "Masukkan alamat email yang valid." }
+  if (password.length < 8) return { ok: false, error: "Kata sandi minimal 8 karakter." }
+  if (!/[A-Z]/.test(password)) return { ok: false, error: "Kata sandi harus punya minimal satu huruf kapital." }
+  if (!/\d/.test(password)) return { ok: false, error: "Kata sandi harus punya minimal satu angka." }
+  if (!isBcryptCompatible(password)) return { ok: false, error: "Kata sandi terlalu panjang." }
 
   try {
     const res = await fetch(`${API_URL}/register`, {
@@ -155,12 +157,12 @@ export async function signUp(
       body: JSON.stringify({ name, email, password })
     })
     if (!res.ok) {
-        return { ok: false, error: extractError(res, await readJson(res), "Could not create the account.") }
+        return { ok: false, error: extractError(res, await readJson(res), "Akun belum berhasil dibuat.") }
     }
     
     return { ok: true }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
 
@@ -170,7 +172,7 @@ export async function verifyOtp(
 ): Promise<{ ok: true; user: AuthUser } | { ok: false; error: string }> {
   try {
     if (!/^\d{6}$/.test(otpCode)) {
-      return { ok: false, error: "Enter the 6-digit verification code." }
+      return { ok: false, error: "Masukkan 6 digit kode verifikasi." }
     }
     const res = await fetch(`${API_URL}/verify-otp`, {
       method: "POST",
@@ -180,13 +182,13 @@ export async function verifyOtp(
     })
     const data = await readJson(res)
     if (!res.ok) {
-        return { ok: false, error: extractError(res, data, "Invalid or expired verification code.") }
+        return { ok: false, error: extractError(res, data, "Kode verifikasi salah atau sudah kedaluwarsa.") }
     }
 
     notifyAuthChange()
     return { ok: true, user: data.user as AuthUser }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
 
@@ -201,18 +203,18 @@ export async function resendOtp(
       body: JSON.stringify({ email })
     })
     if (!res.ok) {
-        return { ok: false, error: extractError(res, await readJson(res), "Could not resend the verification code.") }
+        return { ok: false, error: extractError(res, await readJson(res), "Kode verifikasi belum berhasil dikirim ulang.") }
     }
     return { ok: true }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
 
 export async function requestPasswordReset(
   email: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (!isValidEmail(email)) return { ok: false, error: "Please enter a valid email." }
+  if (!isValidEmail(email)) return { ok: false, error: "Masukkan alamat email yang valid." }
   try {
     const res = await fetch(`${API_URL}/forgot-password`, {
       method: "POST",
@@ -221,11 +223,11 @@ export async function requestPasswordReset(
       body: JSON.stringify({ email })
     })
     if (!res.ok) {
-      return { ok: false, error: extractError(res, await readJson(res), "Could not start password recovery.") }
+      return { ok: false, error: extractError(res, await readJson(res), "Permintaan reset kata sandi belum berhasil.") }
     }
     return { ok: true }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
 
@@ -234,7 +236,7 @@ export async function verifyResetPasswordCode(
   otpCode: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (!/^\d{6}$/.test(otpCode)) {
-    return { ok: false, error: "Enter the 6-digit reset code." }
+    return { ok: false, error: "Masukkan 6 digit kode reset." }
   }
   try {
     const res = await fetch(`${API_URL}/verify-reset-otp`, {
@@ -244,11 +246,11 @@ export async function verifyResetPasswordCode(
       body: JSON.stringify({ email, otp_code: otpCode })
     })
     if (!res.ok) {
-      return { ok: false, error: extractError(res, await readJson(res), "Invalid or expired reset code.") }
+      return { ok: false, error: extractError(res, await readJson(res), "Kode reset salah atau sudah kedaluwarsa.") }
     }
     return { ok: true }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
 
@@ -257,11 +259,11 @@ export async function confirmPasswordReset(
   otpCode: string,
   newPassword: string,
 ): Promise<{ ok: true; detail: string } | { ok: false; error: string }> {
-  if (newPassword.length < 8) return { ok: false, error: "Password must be at least 8 characters." }
-  if (!/[A-Z]/.test(newPassword)) return { ok: false, error: "Password must contain at least one uppercase letter." }
-  if (!/\d/.test(newPassword)) return { ok: false, error: "Password must contain at least one digit." }
-  if (!isBcryptCompatible(newPassword)) return { ok: false, error: "Password is too long." }
-  if (!/^\d{6}$/.test(otpCode)) return { ok: false, error: "Enter the 6-digit reset code." }
+  if (newPassword.length < 8) return { ok: false, error: "Kata sandi minimal 8 karakter." }
+  if (!/[A-Z]/.test(newPassword)) return { ok: false, error: "Kata sandi harus punya minimal satu huruf kapital." }
+  if (!/\d/.test(newPassword)) return { ok: false, error: "Kata sandi harus punya minimal satu angka." }
+  if (!isBcryptCompatible(newPassword)) return { ok: false, error: "Kata sandi terlalu panjang." }
+  if (!/^\d{6}$/.test(otpCode)) return { ok: false, error: "Masukkan 6 digit kode reset." }
 
   try {
     const res = await fetch(`${API_URL}/reset-password`, {
@@ -272,11 +274,11 @@ export async function confirmPasswordReset(
     })
     const data = await readJson(res)
     if (!res.ok) {
-      return { ok: false, error: extractError(res, data, "Could not reset the password.") }
+      return { ok: false, error: extractError(res, data, "Kata sandi belum berhasil direset.") }
     }
-    return { ok: true, detail: typeof data.detail === "string" ? data.detail : "Password reset successfully." }
+    return { ok: true, detail: typeof data.detail === "string" ? data.detail : "Kata sandi berhasil direset." }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
 
@@ -309,13 +311,13 @@ export async function signInDemo(): Promise<
     if (!res.ok) {
       return {
         ok: false,
-        error: extractError(res, data, "Demo access is temporarily unavailable."),
+        error: extractError(res, data, "Akun demo sedang tidak tersedia. Coba lagi sebentar lagi."),
       }
     }
 
     notifyAuthChange()
     return { ok: true, user: data.user as AuthUser }
   } catch {
-    return { ok: false, error: "Network error" }
+    return { ok: false, error: "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi." }
   }
 }
