@@ -10,10 +10,10 @@ import { evaluateSession, hasApiErrorCode, hasApiStatus } from "@/lib/api"
 import { cacheEvaluation } from "@/lib/evaluation-cache"
 
 const STEPS = [
-  "Transcribing your conversation",
-  "Analyzing tone and clarity",
-  "Scoring substance and structure",
-  "Composing your report",
+  "Mentranskripsi percakapanmu",
+  "Menganalisis kejelasan dan cara penyampaian",
+  "Menilai kedalaman materi dan struktur",
+  "Menyusun laporanmu",
 ]
 
 function ProcessingInner() {
@@ -103,7 +103,7 @@ function ProcessingInner() {
 
   return (
     <PhoneShell size="wide">
-      <AppHeader showBrand title="Processing" subtitle={isInsufficient ? "" : "Please wait"} />
+      <AppHeader showBrand title="Memproses" subtitle={isInsufficient ? "" : "Mohon tunggu"} />
 
       <main className="px-4 sm:px-8 pb-16">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-[calc(100dvh-160px)]">
@@ -119,11 +119,11 @@ function ProcessingInner() {
                   <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-foreground/60"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                 </div>
                 <h2 className="text-[28px] sm:text-[32px] font-semibold tracking-tight text-balance">
-                  Nothing to evaluate yet
+                  Belum ada yang bisa dinilai
                 </h2>
                 <p className="text-[14.5px] text-muted-foreground leading-relaxed text-pretty">
-                  Say something to Cogniflip and wait for its reply before ending the session.
-                  One completed exchange is enough to create a report.
+                  Jelaskan sesuatu ke murid virtual dan tunggu tanggapannya sebelum mengakhiri sesi.
+                  Satu kali tanya-jawab sudah cukup untuk membuat laporan.
                 </p>
               </div>
 
@@ -131,7 +131,7 @@ function ProcessingInner() {
                 onClick={returnToSession}
                 className="w-full rounded-2xl bg-foreground text-background py-3.5 text-[14px] font-medium hover:opacity-90 transition-opacity"
               >
-                Return to session
+                Kembali ke sesi
               </button>
             </div>
           ) : (
@@ -139,14 +139,14 @@ function ProcessingInner() {
             <div className="space-y-8 animate-float-up order-2 max-w-md mx-auto lg:mx-0 w-full">
               <div className="text-center lg:text-left space-y-2">
                 <p className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
-                  Evaluating
+                  Menilai
                 </p>
                 <h2 className="text-[28px] sm:text-[32px] font-semibold tracking-tight text-balance">
-                  Building your report
+                  Menyusun laporanmu
                 </h2>
                 <p className="text-[14.5px] text-muted-foreground leading-relaxed text-pretty">
-                Cogniflip is reviewing the recording across four dimensions. This usually takes a
-                  few seconds.
+                Cogniflip sedang meninjau sesi mengajarmu dari empat dimensi: Clarity, Depth, Pacing,
+                  dan Charisma. Biasanya hanya butuh beberapa detik.
                 </p>
               </div>
 
@@ -196,20 +196,20 @@ function ProcessingInner() {
                     className="rounded-2xl bg-card/85 backdrop-blur-md border border-white/60 p-4 text-[13.5px] text-muted-foreground"
                   >
                     {error === "rate_limited"
-                      ? "Too many reports requested in a short time. Wait a minute, then try again — your conversation is saved."
-                      : "We couldn't build the report this time. Your conversation is saved, so you can try again."}
+                      ? "Terlalu banyak permintaan laporan dalam waktu singkat. Tunggu sebentar, lalu coba lagi — percakapanmu sudah tersimpan."
+                      : "Laporan gagal disusun kali ini. Percakapanmu sudah tersimpan, jadi kamu bisa coba lagi."}
                   </div>
                   <button
                     onClick={() => setAttempt((n) => n + 1)}
                     className="w-full rounded-2xl bg-foreground text-background py-3 text-[14px] font-medium hover:opacity-90 transition"
                   >
-                    Try again
+                    Coba lagi
                   </button>
                   <button
                     onClick={returnToSession}
                     className="w-full rounded-2xl bg-card/85 border border-white/60 py-3 text-[14px] font-medium text-foreground/80 hover:bg-card transition"
                   >
-                    Return to session
+                    Kembali ke sesi
                   </button>
                 </div>
               )}

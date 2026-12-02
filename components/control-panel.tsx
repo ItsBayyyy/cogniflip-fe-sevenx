@@ -53,14 +53,14 @@ export function ControlPanel({
       }
 
   const mobileLabel = micDisabled
-    ? "Please wait"
+    ? "Tunggu sebentar"
     : pushToTalk
     ? muted
-      ? "Hold to talk"
-      : "You're speaking…"
+      ? "Hold to Talk"
+      : "Kamu bicara…"
     : muted
-      ? "Tap to unmute"
-      : "Tap to mute"
+      ? "Ketuk untuk bicara"
+      : "Ketuk untuk bisukan"
 
   return (
     <>
@@ -70,7 +70,7 @@ export function ControlPanel({
           <button
             type="button"
             onClick={onPersona}
-            aria-label="Choose persona"
+            aria-label="Pilih persona"
             className="grid place-items-center size-12 rounded-full bg-card/85 backdrop-blur-md border border-white/60 shadow-[0_6px_18px_-8px_oklch(0.5_0.05_330/0.3)] text-foreground/80 hover:bg-card transition"
           >
             <Sparkles className="size-[18px]" />
@@ -81,7 +81,7 @@ export function ControlPanel({
         <div className="flex flex-col items-center gap-2 sm:gap-3">
           <button
             type="button"
-            aria-label={pushToTalk ? "Hold to talk" : muted ? "Unmute" : "Mute"}
+            aria-label={pushToTalk ? "Tahan untuk bicara" : muted ? "Aktifkan mikrofon" : "Bisukan mikrofon"}
             aria-pressed={!muted}
             aria-disabled={micDisabled}
             disabled={micDisabled}
@@ -111,12 +111,12 @@ export function ControlPanel({
           <button
             type="button"
             onClick={onClose}
-            aria-label="End session"
+            aria-label="Akhiri sesi"
             className="grid place-items-center size-12 rounded-full bg-card/85 backdrop-blur-md border border-white/60 shadow-[0_6px_18px_-8px_oklch(0.5_0.05_330/0.3)] text-foreground/80 hover:bg-card transition"
           >
             <X className="size-[18px]" />
           </button>
-          <span className="text-[9.5px] uppercase tracking-widest text-muted-foreground font-medium">End</span>
+          <span className="text-[9.5px] uppercase tracking-widest text-muted-foreground font-medium">Akhiri</span>
         </div>
       </div>
 
@@ -125,7 +125,7 @@ export function ControlPanel({
         <button
           type="button"
           onClick={onToggleMute}
-          aria-label={muted ? "Unmute" : "Mute"}
+          aria-label={muted ? "Aktifkan mikrofon" : "Bisukan mikrofon"}
           aria-pressed={muted}
           aria-disabled={micDisabled}
           disabled={micDisabled}
@@ -136,7 +136,7 @@ export function ControlPanel({
           )}
         >
           {muted ? <MicOff className="size-[18px]" /> : <Mic className="size-[18px]" />}
-          <span className="text-[14.5px]">{muted ? "Unmute" : "Mute"}</span>
+          <span className="text-[14.5px]">{muted ? "Aktifkan mikrofon" : "Bisukan"}</span>
         </button>
 
         <button
@@ -154,7 +154,7 @@ export function ControlPanel({
           className="inline-flex items-center gap-2 h-14 px-5 rounded-full bg-card/80 backdrop-blur-md border border-white/60 shadow-[0_6px_18px_-8px_oklch(0.5_0.05_330/0.3)] text-foreground/80 hover:bg-card transition text-[14px] ml-auto"
         >
           <X className="size-[16px]" />
-          End session
+          Akhiri sesi
         </button>
       </div>
     </>

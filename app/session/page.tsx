@@ -11,8 +11,8 @@ import { AuthGuard } from "@/components/auth-guard"
 import { hasApiStatus, speakText, streamMessage, transcribeAudio } from "@/lib/api"
 import { extractSentences, normalizeAssistantSpeech } from "@/lib/speech-text"
 import { useMicAmplitude } from "@/hooks/use-mic-amplitude"
-import { DemoLinesPanel } from "@/components/demo-lines-panel"
-import { DEMO_LINES, DEMO_MODE_ENABLED } from "@/lib/demo-mode"
+import { TextInputPanel } from "@/components/text-input-panel"
+import { DEMO_LINES } from "@/lib/demo-mode"
 
 // A 0-sample WAV. Playing it inside the first press "unlocks" the <audio>
 // element on iOS Safari, whose autoplay policy otherwise rejects the reply's
@@ -232,7 +232,7 @@ function SessionInner() {
       }
     } catch {
       if (unmountedRef.current) return
-      setError("Could not access the microphone. Check your browser permission.")
+      setError("Mikrofon tidak bisa diakses. Cek izin mikrofon di browser-mu.")
       // Release the press, or the desktop toggle's double-start guard would
       // swallow every later click.
       pressedRef.current = false
@@ -277,10 +277,10 @@ function SessionInner() {
       voiceWaitersRef.current.splice(0).forEach((wake) => wake())
       setError(
         hasApiStatus(e, 409)
-          ? "Cogniflip is still finishing the previous reply. Try again in a moment."
+          ? "Murid virtual masih menyelesaikan jawaban sebelumnya. Coba lagi sebentar lagi."
           : hasApiStatus(e, 429)
-            ? "You're talking faster than the rate limit allows. Wait a few seconds, then try again."
-            : "Something went wrong. Please try again.",
+            ? "Kamu mengirim terlalu cepat. Tunggu beberapa detik, lalu coba lagi."
+            : "Terjadi kesalahan. Coba lagi, ya.",
       )
       setSessionPhase("idle")
     },
@@ -364,7 +364,7 @@ function SessionInner() {
             // downloads); the text is already revealed and the outer flow
             // resets the phase.
             speakAc.abort()
-            if (!isStale()) setError("Your browser blocked audio playback, so this reply is text-only.")
+            if (!isStale()) setError("Browser-mu memblokir pemutaran audio, jadi jawaban ini hanya tampil sebagai teks.")
             return
           }
           await new Promise<void>((resolve) => {
@@ -431,7 +431,7 @@ function SessionInner() {
 
     if (blob.size < 1000) {
       // Too short / silent — tell the user instead of silently doing nothing.
-      setError("That was too short — hold the mic while you speak.")
+      setError("Rekamannya terlalu pendek — tahan tombol mikrofon selama kamu bicara.")
       setSessionPhase("idle")
       return
     }
@@ -508,9 +508,9 @@ function SessionInner() {
     }
   }, [handlePressStart, handlePressEnd])
 
-  // Demo mode: send a prepared or typed line without the mic. The click is a
+  // Typed input (and demo-mode prepared lines): send text without the mic. The click is a
   // user gesture, so it also unlocks audio for the spoken reply.
-  const sendDemoLine = useCallback(
+  const sendTypedLine = useCallback(
     async (line: string) => {
       const text = line.trim()
       if (!text || phaseRef.current !== "idle") return
@@ -631,16 +631,16 @@ function SessionInner() {
 
   const headerSubtitle =
     phase === "recording"
-      ? "You're speaking…"
+      ? "Kamu sedang bicara…"
       : phase === "transcribing"
-        ? "Transcribing…"
+        ? "Mentranskripsi…"
         : phase === "thinking"
-          ? "Cogniflip thinking…"
+          ? "Murid virtual sedang berpikir…"
           : phase === "speaking"
-            ? "Cogniflip replying…"
+            ? "Murid virtual menjawab…"
             : muted
-              ? "Mic muted"
-              : "Ready"
+              ? "Mikrofon dibisukan"
+              : "Siap"
 
   // ----- End session -----
   // No client-side "anything to evaluate?" check: local text is cleared on
@@ -667,12 +667,12 @@ function SessionInner() {
   }
 
   // ----- Transcript content -----
-  const liveText = aiText || userText || (phase === "recording" ? "Listening…" : "")
+  const liveText = aiText || userText || (phase === "recording" ? "Mendengarkan…" : "")
   const showCursor = phase === "recording" || phase === "thinking"
 
   return (
     <PhoneShell size="wide">
-      <AppHeader title="AI voice assistant" subtitle={headerSubtitle} backHref="/setup" />
+      <AppHeader title="Sesi mengajar" subtitle={headerSubtitle} backHref="/setup" />
 
       {/* Hidden audio element for TTS playback */}
       <audio ref={audioElRef} className="hidden" />
@@ -686,7 +686,7 @@ function SessionInner() {
         <div className="px-6 sm:px-10 pb-3 max-w-2xl mx-auto w-full min-w-0">
           {userText && aiText && (
             <p className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground mb-2">
-              You:{" "}
+              Kamu:{" "}
               <span className="normal-case tracking-normal text-foreground/70 line-clamp-2 inline align-top break-words">
                 {userText}
               </span>
@@ -717,15 +717,13 @@ function SessionInner() {
           <WaveVisualizer active={phase === "recording" || phase === "speaking"} />
         </div>
 
-        {DEMO_MODE_ENABLED && (
-          <div className="px-6 sm:px-10 pb-6 max-w-2xl mx-auto w-full">
-            <DemoLinesPanel
-              lines={DEMO_LINES}
-              disabled={phase !== "idle"}
-              onSend={(text) => void sendDemoLine(text)}
-            />
-          </div>
-        )}
+        <div className="px-6 sm:px-10 pb-6 max-w-2xl mx-auto w-full">
+          <TextInputPanel
+            lines={DEMO_LINES}
+            disabled={phase !== "idle"}
+            onSend={(text) => void sendTypedLine(text)}
+          />
+        </div>
 
         <div className="pb-8 sm:pb-12">
           <ControlPanel
@@ -776,8 +774,8 @@ function SessionInner() {
             </kbd>
             <span>
               {phase === "recording"
-                ? "Recording — release to send"
-                : "Hold to talk"}
+                ? "Merekam — lepas untuk mengirim"
+                : "Hold to Talk — tahan untuk bicara"}
             </span>
           </div>
         </div>
@@ -786,7 +784,7 @@ function SessionInner() {
           {userText && (
             <div className="space-y-1 min-w-0">
               <p className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
-                You
+                Kamu
               </p>
               <p className="text-[16px] leading-relaxed text-foreground/70 text-pretty break-words line-clamp-3">
                 {userText}
@@ -796,7 +794,7 @@ function SessionInner() {
 
           <div className="space-y-2 min-w-0">
             <p className="text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
-              {userText ? "Cogniflip" : "Live transcript"}
+              {userText ? "Murid virtual" : "Transkrip langsung"}
             </p>
             <div
               ref={desktopTranscriptRef}
@@ -805,7 +803,7 @@ function SessionInner() {
               <p className="text-[26px] xl:text-[30px] leading-[1.22] tracking-tight font-medium text-pretty break-words">
                 {liveText || (
                   <span className="text-foreground/40">
-                    Press the mic and start speaking. {topicParam && `Topic: "${topicParam}".`}
+                    Tekan mikrofon dan mulai menjelaskan. {topicParam && `Topik: "${topicParam}".`}
                   </span>
                 )}
                 {showCursor && (
@@ -827,7 +825,7 @@ function SessionInner() {
           <div className="rounded-3xl bg-card/70 backdrop-blur-md border border-white/60 px-6 py-5 shadow-[0_8px_24px_-16px_oklch(0.5_0.05_330/0.3)]">
             <div className="flex items-center gap-4">
               <p className="text-[12.5px] uppercase tracking-[0.16em] text-muted-foreground shrink-0">
-                Audio
+                Suara
               </p>
               <div className="flex-1">
                 <WaveVisualizer active={phase === "recording" || phase === "speaking"} />
@@ -835,13 +833,11 @@ function SessionInner() {
             </div>
           </div>
 
-          {DEMO_MODE_ENABLED && (
-            <DemoLinesPanel
-              lines={DEMO_LINES}
-              disabled={phase !== "idle"}
-              onSend={(text) => void sendDemoLine(text)}
-            />
-          )}
+          <TextInputPanel
+            lines={DEMO_LINES}
+            disabled={phase !== "idle"}
+            onSend={(text) => void sendTypedLine(text)}
+          />
 
           <ControlPanel
             muted={muted}

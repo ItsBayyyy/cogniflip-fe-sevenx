@@ -1,7 +1,10 @@
+// English and Indonesian laughter stage directions ("*laughs*", "(tertawa)").
+const LAUGH_WORDS =
+  "laughs?|chuckles?|giggles?|tertawa|ketawa|terkekeh|cekikikan|tergelak|tertawa kecil"
 const LAUGHTER_DIRECTION_PATTERNS = [
-  /\*{1,2}\s*(?:laughs?|chuckles?|giggles?)\s*\*{1,2}/gi,
-  /\[\s*(?:laughs?|chuckles?|giggles?)\s*\]/gi,
-  /\(\s*(?:laughs?|chuckles?|giggles?)\s*\)/gi,
+  new RegExp(`\\*{1,2}\\s*(?:${LAUGH_WORDS})\\s*\\*{1,2}`, "gi"),
+  new RegExp(`\\[\\s*(?:${LAUGH_WORDS})\\s*\\]`, "gi"),
+  new RegExp(`\\(\\s*(?:${LAUGH_WORDS})\\s*\\)`, "gi"),
 ]
 
 export function normalizeAssistantSpeech(text: string): string {

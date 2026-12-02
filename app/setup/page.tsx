@@ -20,31 +20,31 @@ const PERSONAS = [
   {
     id: "friendly",
     name: "The Friend",
-    blurb: "Warm, encouraging, easy to open up to.",
+    blurb: "Murid yang ramah dan suportif — bikin kamu nyaman menjelaskan.",
     Icon: HeartHandshake,
   },
   {
     id: "strict",
     name: "The Strict",
-    blurb: "Demanding, no-nonsense, raises the bar.",
+    blurb: "Murid yang kritis dan tegas — menuntut penjelasan yang presisi.",
     Icon: GraduationCap,
   },
   {
     id: "socratic",
     name: "The Socratic",
-    blurb: "Probing, curious, answers with questions.",
+    blurb: "Murid yang selalu penasaran — membalas penjelasanmu dengan pertanyaan.",
     Icon: Brain,
   },
   {
     id: "comedian",
     name: "The Comedian",
-    blurb: "Cracks jokes, laughs at their own punchlines, keeps it light.",
+    blurb: "Murid yang suka bercanda — tetap bertanya, tapi suasananya santai.",
     Icon: Laugh,
   },
   {
     id: "nain",
     name: "The NAIN",
-    blurb: "Refuses dramatically. Will absolutely scream NAINNNNN at you.",
+    blurb: "Murid yang dramatis menolak semuanya. Siap-siap diteriaki NAINNNNN!",
     Icon: Megaphone,
   },
 ] as const
@@ -58,7 +58,7 @@ function SetupInner() {
   // retyping. We read it once on mount as the initial state — the input is
   // free to edit afterwards.
   const searchParams = useSearchParams()
-  const initialTopic = (searchParams.get("topic") || "").slice(0, 300)
+  const initialTopic = (searchParams.get("topic") || "").slice(0, 500)
   const [topic, setTopic] = useState(initialTopic)
   const [persona, setPersona] = useState<PersonaId>("friendly")
   const [submitting, setSubmitting] = useState(false)
@@ -80,14 +80,14 @@ function SetupInner() {
       })
       router.push(`/session?${params.toString()}`)
     } catch {
-      setError("Could not start the session. Please try again.")
+      setError("Sesi gagal dimulai. Coba lagi, ya.")
       setSubmitting(false)
     }
   }
 
   return (
     <PhoneShell size="wide">
-      <AppHeader title="New session" subtitle="Set the stage" backHref="/" />
+      <AppHeader title="Sesi baru" subtitle="Siapkan kelasmu" backHref="/" />
 
       <main className="px-4 sm:px-8 pb-32 sm:pb-12 pt-6 sm:pt-8 lg:pt-0 lg:flex lg:items-center lg:min-h-[calc(100dvh-120px)]">
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 lg:gap-10 items-start w-full">
@@ -95,37 +95,40 @@ function SetupInner() {
           <section className="space-y-4 animate-float-up">
             <div className="space-y-1.5">
               <h2 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-balance">
-                What do you want to talk about?
+                Apa yang mau kamu ajarkan hari ini?
               </h2>
               <p className="text-[14px] text-muted-foreground leading-relaxed text-pretty">
-                Drop in a question, a topic, or paste an entire prompt. Cogniflip will listen and
-                respond in your chosen voice.
+                Kamu jadi gurunya. Jelaskan dengan bahasamu sendiri — murid virtual akan bertanya
+                dan menyanggah sampai pemahamanmu teruji.
               </p>
             </div>
 
             <div className="relative">
               <label htmlFor="topic" className="sr-only">
-                Session topic
+                Topik yang mau kamu ajarkan
               </label>
               <textarea
                 id="topic"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                maxLength={300}
-                placeholder="e.g. Explain consciousness from a biological perspective…"
+                maxLength={500}
+                placeholder="mis. Bagaimana tumbuhan mengubah cahaya matahari menjadi energi lewat fotosintesis…"
                 rows={6}
                 className="w-full resize-none rounded-3xl bg-card/80 backdrop-blur-md border border-white/60 px-5 py-4 text-[16px] leading-relaxed tracking-tight text-foreground placeholder:text-muted-foreground/70 shadow-[0_8px_24px_-16px_oklch(0.5_0.05_330/0.3)] focus:outline-none focus:ring-2 focus:ring-foreground/10 focus:border-white/80"
               />
               <div className="absolute bottom-3 right-4 text-[11.5px] text-muted-foreground tabular-nums">
-                {topic.length} / 300
+                {topic.length} / 500
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2">
               {[
-                "Explain consciousness biologically",
-                "Pitch my SaaS in 30 seconds",
-                "Help me prep for a tough interview",
+                "Fotosintesis",
+                "Hukum Newton II",
+                "Algoritma rekursi",
+                "Inflasi",
+                "Sistem peredaran darah",
+                "Teks eksposisi",
               ].map((s) => (
                 <button
                   key={s}
@@ -143,10 +146,10 @@ function SetupInner() {
           <section className="space-y-4 animate-float-up [animation-delay:80ms]">
             <div className="space-y-1.5">
               <h2 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-balance">
-                Choose a persona
+                Pilih murid virtualmu
               </h2>
               <p className="text-[14px] text-muted-foreground leading-relaxed">
-                Each persona shapes tone, depth, and pacing.
+                Tiap persona punya gaya bertanya, kedalaman, dan tempo yang berbeda.
               </p>
             </div>
 
@@ -214,11 +217,11 @@ function SetupInner() {
                       className="size-4 rounded-full border-2 border-background/30 border-t-background animate-spin"
                       aria-hidden
                     />
-                    Starting session…
+                    Memulai sesi…
                   </>
                 ) : (
                   <>
-                    Start listening
+                    Mulai mengajar
                     <ArrowRight className="size-4" />
                   </>
                 )}

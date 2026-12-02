@@ -4,7 +4,7 @@ import { useId, useState } from "react"
 import { Send } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-interface DemoLinesPanelProps {
+interface TextInputPanelProps {
   lines: string[]
   disabled: boolean
   onSend: (text: string) => void
@@ -14,7 +14,7 @@ interface DemoLinesPanelProps {
 // Matches the backend's per-message cap.
 const MAX_LINE_LENGTH = 5000
 
-export function DemoLinesPanel({ lines, disabled, onSend, className }: DemoLinesPanelProps) {
+export function TextInputPanel({ lines, disabled, onSend, className }: TextInputPanelProps) {
   const inputId = useId()
   const [draft, setDraft] = useState("")
 
@@ -28,13 +28,13 @@ export function DemoLinesPanel({ lines, disabled, onSend, className }: DemoLines
 
   return (
     <section
-      aria-label="Demo lines"
+      aria-label="Ketik, bukan bicara"
       className={cn(
         "rounded-3xl bg-card/70 backdrop-blur-md border border-white/60 px-4 py-4 sm:px-5 space-y-3",
         className,
       )}
     >
-      <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Demo lines</p>
+      <p className="text-[12px] uppercase tracking-[0.16em] text-muted-foreground">Atau ketik penjelasanmu</p>
 
       {lines.length > 0 && (
         <ul className="flex flex-col gap-2">
@@ -56,14 +56,14 @@ export function DemoLinesPanel({ lines, disabled, onSend, className }: DemoLines
 
       <form onSubmit={submitDraft} className="flex items-center gap-2">
         <label htmlFor={inputId} className="sr-only">
-          Type a line to send
+          Ketik penjelasanmu
         </label>
         <input
           id={inputId}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           maxLength={MAX_LINE_LENGTH}
-          placeholder="Type a line…"
+          placeholder="Ketik penjelasanmu…"
           autoComplete="off"
           className="flex-1 min-w-0 h-11 rounded-full bg-card/80 border border-white/60 px-4 text-[14px] text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-foreground/15"
         />
@@ -73,7 +73,7 @@ export function DemoLinesPanel({ lines, disabled, onSend, className }: DemoLines
           className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full bg-foreground text-background text-[14px] font-medium disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Send className="size-4" aria-hidden />
-          Send
+          Kirim
         </button>
       </form>
     </section>
