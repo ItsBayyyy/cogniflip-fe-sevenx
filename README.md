@@ -1,8 +1,8 @@
 # Cogniflip Frontend
 
-Cogniflip adalah aplikasi web pendamping untuk **AI voice learning assistant**. Frontend ini dibangun dengan **Next.js App Router** dan menyediakan alur autentikasi, pemilihan persona, percakapan suara real-time, evaluasi sesi, serta laporan pembelajaran.
+Cogniflip adalah platform web pembelajaran **Reverse-Tutor** (mendukung SDG 4 — Pendidikan Berkualitas): pengguna menjelaskan materi kepada murid virtual AI, lalu Agen Dosen Penilai menilai pemahamannya. Frontend ini dibangun dengan **Next.js App Router** dan menyediakan alur autentikasi, pemilihan persona, percakapan suara real-time, evaluasi sesi, serta laporan pembelajaran.
 
-Repository ini merupakan pasangan dari [Cogniflip Backend](https://github.com/ItsBayyyy/takara-be), layanan FastAPI yang menangani autentikasi, orkestrasi agen AI, transkripsi, sintesis suara, dan penyimpanan data.
+Repository ini merupakan pasangan dari [Cogniflip Backend](https://github.com/ItsBayyyy/cogniflip-be-sevenx), layanan FastAPI yang menangani autentikasi, orkestrasi agen AI, transkripsi, sintesis suara, dan penyimpanan data.
 
 ## Fitur Utama
 
@@ -48,14 +48,14 @@ Browser
 Next.js BFF (Vercel)
    │ Authorization: Bearer <server-side cookie value>
    ▼
-FastAPI API (Render)
+FastAPI API (Railway)
    ├── PostgreSQL
    ├── Redis
    ├── Groq LLM / Whisper
    └── Microsoft Edge TTS
 ```
 
-Browser tidak berkomunikasi langsung dengan Render dan tidak pernah menerima JWT dalam JavaScript. Route handler Next.js meneruskan request ke backend, menyaring response header, menghapus token dari response login, dan menyimpannya dalam cookie `HttpOnly`.
+Browser tidak berkomunikasi langsung dengan backend dan tidak pernah menerima JWT dalam JavaScript. Route handler Next.js meneruskan request ke backend, menyaring response header, menghapus token dari response login, dan menyimpannya dalam cookie `HttpOnly`.
 
 ## Security Controls
 
@@ -74,8 +74,7 @@ Kontrol frontend bukan pengganti otorisasi server. Semua resource privat tetap h
 
 - **Framework:** Next.js 16, React 19, TypeScript
 - **Styling:** Tailwind CSS 4
-- **UI:** Radix UI, Lucide React
-- **Charts:** Recharts
+- **UI:** Radix UI (tooltip), Lucide React
 - **Analytics:** Vercel Analytics
 - **Deployment:** Vercel
 
@@ -91,8 +90,8 @@ Kontrol frontend bukan pengganti otorisasi server. Semua resource privat tetap h
 1. Clone repository:
 
    ```bash
-   git clone https://github.com/ItsBayyyy/takara-fe.git
-   cd takara-fe
+   git clone https://github.com/ItsBayyyy/cogniflip-fe-sevenx.git
+   cd cogniflip-fe-sevenx
    ```
 
 2. Aktifkan pnpm dan install dependency:
@@ -135,14 +134,14 @@ Aplikasi tersedia di `http://localhost:3000`.
 |---|---:|---|---|
 | `COGNIFLIP_API_BASE_URL` | Ya | Server-only | Base URL FastAPI beserta prefix `/api/v1`. |
 | `SITE_URL` | Ya | Server-only | Base URL publik frontend untuk metadata. |
-| `NEXT_PUBLIC_DEMO_MODE` | Tidak | Public (build time) | `true` menampilkan panel **Demo lines** di halaman sesi. Default tersembunyi. |
+| `NEXT_PUBLIC_DEMO_MODE` | Tidak | Public (build time) | `true` menambahkan tombol kalimat siap pakai di atas kotak ketik pada halaman sesi. Default mati. |
 | `NEXT_PUBLIC_DEMO_LINES` | Tidak | Public (build time) | Kalimat siap pakai untuk panel demo, dipisah `\|`. |
 
 Jangan mengubah kedua variable tersebut menjadi `NEXT_PUBLIC_*`. API key, JWT secret, database URL, dan kredensial provider tidak boleh ditempatkan pada environment frontend.
 
 ### Mode demo panggung
 
-Untuk demo di ruangan bising, aktifkan `NEXT_PUBLIC_DEMO_MODE=true`. Halaman sesi akan menampilkan panel **Demo lines**: tombol kalimat siap pakai dari `NEXT_PUBLIC_DEMO_LINES` plus kotak ketik. Kalimat dikirim tanpa mikrofon, tetapi balasan Cogniflip tetap di-stream, dibacakan dengan suara, dan sesinya tetap bisa dievaluasi. Push-to-talk tetap tersedia.
+Untuk demo di ruangan bising, aktifkan `NEXT_PUBLIC_DEMO_MODE=true`. Kotak ketik selalu tersedia untuk semua pengguna; mode demo menambahkan tombol kalimat siap pakai dari `NEXT_PUBLIC_DEMO_LINES` di atasnya. Kalimat dikirim tanpa mikrofon, tetapi balasan Cogniflip tetap di-stream, dibacakan dengan suara, dan sesinya tetap bisa dievaluasi. Push-to-talk tetap tersedia.
 
 ```env
 NEXT_PUBLIC_DEMO_MODE=true
@@ -151,7 +150,7 @@ NEXT_PUBLIC_DEMO_LINES=Photosynthesis is how plants turn sunlight into food.|Thi
 
 Nilai `NEXT_PUBLIC_*` ditanam saat build, jadi setelah mengubahnya jalankan ulang `pnpm build` atau redeploy di Vercel. Isinya terlihat di browser, jadi jangan menaruh data rahasia di sana.
 
-Tombol demo juri dikendalikan oleh `DEMO_LOGIN_ENABLED=true` pada environment **backend Render**, bukan Vercel.
+Tombol demo juri dikendalikan oleh `DEMO_LOGIN_ENABLED=true` pada environment **backend Railway**, bukan Vercel.
 
 ## Quality Gates
 
@@ -167,16 +166,16 @@ Build TypeScript dikonfigurasi fail-closed: error TypeScript akan menggagalkan p
 
 ## Deployment ke Vercel
 
-1. Hubungkan repository `ItsBayyyy/takara-fe` ke Vercel.
+1. Hubungkan repository `ItsBayyyy/cogniflip-fe-sevenx` ke Vercel.
 2. Gunakan framework preset **Next.js**.
 3. Tambahkan environment variable production:
 
    ```env
-   COGNIFLIP_API_BASE_URL=https://takara-api.onrender.com/api/v1
+   COGNIFLIP_API_BASE_URL=https://<backend-railway>/api/v1
    SITE_URL=https://<frontend-vercel>
    ```
 
-4. Pastikan backend Render mengizinkan origin frontend melalui `CORS_ORIGINS`.
+4. Pastikan backend Railway mengizinkan origin frontend melalui `CORS_ORIGINS`.
 5. Deploy frontend setelah backend dapat diakses melalui HTTPS.
 6. Catatan: stream SSE obrolan yang panjang dapat terpotong pada batas 60 detik Vercel Hobby; batas 300 detik tersedia pada paket Pro.
 
